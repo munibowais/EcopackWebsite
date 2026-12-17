@@ -29,6 +29,7 @@ const GROUPS: Record<SidebarGroup, { title: L; links: { label: L; href: string }
     links: [
       { label: N.bottles, href: ROUTES.petBottles },
       { label: N.preforms, href: ROUTES.petPreforms },
+      { label: N.largePack, href: ROUTES.largePack },
     ],
   },
   financial: {

@@ -27,6 +27,7 @@ export const PUBLIC_ROUTES: PublicRoute[] = [
   r(ROUTES.home, 1, 'monthly'),
   r(ROUTES.petBottles, 0.9),
   r(ROUTES.petPreforms, 0.9),
+  r(ROUTES.largePack, 0.8),
   r(ROUTES.companyProfile, 0.8),
   r(ROUTES.investorRelations, 0.8, 'monthly'),
   r(ROUTES.financialReports, 0.7, 'monthly'),

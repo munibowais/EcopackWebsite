@@ -12,6 +12,7 @@ import { pageMetadata } from '@/lib/metadata';
 import { MembershipsView, QualityView } from './awards';
 import { CompanyProfileView, DirectorsView, GovernanceView, VisionMissionView } from './corporate';
 import { HomeView } from './HomeView';
+import { LargePackView } from './largePack';
 import { CreditRatingView, FinancialReportsView, InvestorView } from './investors';
 import { PetBottlesView, PetPreformsView } from './products';
 import { SitemapView } from './sitemap';
@@ -29,6 +30,7 @@ export const PAGES = {
   creditRating: { path: ROUTES.creditRating, meta: META.credit, View: CreditRatingView },
   petBottles: { path: ROUTES.petBottles, meta: META.bottles, View: PetBottlesView },
   petPreforms: { path: ROUTES.petPreforms, meta: META.preforms, View: PetPreformsView },
+  largePack: { path: ROUTES.largePack, meta: META.largePack, View: LargePackView },
   quality: { path: ROUTES.qualityAssurance, meta: META.quality, View: QualityView },
   memberships: { path: ROUTES.memberships, meta: META.memberships, View: MembershipsView },
   sitemap: { path: ROUTES.sitemapPage, meta: META.sitemap, View: SitemapView },

@@ -117,6 +117,19 @@
   to { opacity: 1; transform: none; }
 }
 
+/* Large-pack page: the liquid rises in the bottle drawings as they scroll into view. */
+@supports (animation-timeline: view()) {
+  .lp-fill {
+    animation: lp-fill linear both;
+    animation-timeline: view();
+    animation-range: entry 15% cover 50%;
+  }
+}
+@keyframes lp-fill {
+  from { transform: translateY(70px); }
+  to { transform: none; }
+}
+
 /* Gentle decorative float for hero illustrations. */
 @keyframes float-y {
   0%, 100% { transform: translateY(0); }
@@ -610,7 +623,7 @@ html[data-intro] .logo-target { animation: intro-hold 5s; }
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .reveal, .reveal-stagger > *, .reveal-zoom, .parallax-bg, .draw-y { animation: none; opacity: 1; transform: none; }
+  .reveal, .reveal-stagger > *, .reveal-zoom, .parallax-bg, .draw-y, .lp-fill { animation: none; opacity: 1; transform: none; }
   .marquee-track, .ring-spin, .badge-item, .prod-drift, .hero-in, .hero-caption, .hero-zoom, .hero-zoom-slow, .hero-timer, .careers-drift, .careers-wave, .beam::before, .office-grid, .office-ping, .office-pin, .office-ring, .office-float, .csr-chip, .csr-badge, .csr-bob, .csr-ripple, .csr-sheen, .csr-twinkle, .csr-spin, .csr-blob, .csr-beat, .csr-beat-ring, .csr-orbit, .csr-spark, .csr-hand-give, .csr-hand-take, .csr-hand-glow, .team-orbit, .team-orbit-rev, .team-bob, .team-flow, .pin-pulse, .bubble-rise { animation: none; }
   .nav-drop ul::before, .nav-drop-item, .nav-arrow, .fin-rise, .fin-pop, .fin-num, .fin-card-in, .fin-rule, .fin-nudge, .fin-watermark { animation: none !important; }
   .banner-fade > * { animation: none; opacity: 0; }

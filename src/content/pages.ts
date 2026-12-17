@@ -255,6 +255,13 @@ export const META = {
       ur: 'ایکوپیک کی 240 ملی لیٹر سے 12 لیٹر تک کی پیٹ بوتلیں: پانی، سافٹ ڈرنک، سیرپ، بڑی اور فارما بوتلیں۔',
     },
   },
+  largePack: {
+    title: { en: 'Large Pack Bottles, Caps & Handles', ur: 'بڑی بوتلیں، ڈھکن اور ہینڈل' },
+    description: {
+      en: 'Since June 2019 EcoPack has made large PET bottles: 3 L and 6 L edible oil bottles for Canolive, Shama and Kausar, 12 L Murree Sparkletts water bottles, and their caps and handles.',
+      ur: 'جون 2019 سے ایکوپیک بڑی پیٹ بوتلیں بنا رہا ہے: کینولیو، شمع اور کوثر کے لیے 3 اور 6 لیٹر کی تیل کی بوتلیں، مری اسپارکلیٹس کی 12 لیٹر پانی کی بوتلیں، اور ان کے ڈھکن اور ہینڈل۔',
+    },
+  },
   preforms: {
     title: { en: 'PET Preforms — Sizes, Weights & Neck Finishes', ur: 'پیٹ پریفارمز — سائز، وزن اور گردن' },
     description: {

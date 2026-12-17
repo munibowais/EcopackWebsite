@@ -28,6 +28,7 @@ export const ROUTES = {
   // Products
   petBottles: '/products/pet-bottles',
   petPreforms: '/products/pet-preforms',
+  largePack: '/products/large-pack-bottles',
 
   // Team member pages: /team/<slug>
   team: '/team',

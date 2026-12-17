@@ -61,6 +61,7 @@ const N = {
   products: { en: 'Our Products', ur: 'ہماری پروڈکٹس' },
   bottles: { en: 'PET Bottles', ur: 'پیٹ بوتلیں' },
   preforms: { en: 'PET Preforms', ur: 'پیٹ پریفارمز' },
+  largePack: { en: 'Large Pack Bottles', ur: 'بڑی بوتلیں' },
   team: { en: 'Our Team', ur: 'ہماری ٹیم' },
   management: { en: 'Management Executives', ur: 'مینجمنٹ ایگزیکٹوز' },
   partners: { en: 'Business Partners', ur: 'کاروباری شراکت دار' },
@@ -103,6 +104,7 @@ export const NAVIGATION: NavItem[] = [
     children: [
       { label: N.bottles, href: ROUTES.petBottles },
       { label: N.preforms, href: ROUTES.petPreforms },
+      { label: N.largePack, href: ROUTES.largePack },
     ],
   },
   { label: N.team, href: ROUTES.teamSection, children: [{ label: N.management, href: ROUTES.teamSection }] },
@@ -162,6 +164,7 @@ export const FOOTER_NAV: NavItem[] = [
     children: [
       { label: N.bottles, href: ROUTES.petBottles },
       { label: N.preforms, href: ROUTES.petPreforms },
+      { label: N.largePack, href: ROUTES.largePack },
     ],
   },
   { label: N.team, href: ROUTES.teamSection, children: [{ label: N.management, href: ROUTES.teamSection }] },
@@ -198,6 +201,7 @@ export const BUILT_ROUTES = new Set<string>([
   ROUTES.investorRelations,
   ROUTES.petBottles,
   ROUTES.petPreforms,
+  ROUTES.largePack,
   ROUTES.financialReports,
   ROUTES.qualityAssurance,
   ROUTES.creditRating,
