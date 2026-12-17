@@ -167,15 +167,15 @@ function Gallery({ lang }: { lang: Lang }) {
       <SectionTitle id="lp-gallery" kicker={t(lang, 'On the factory floor', 'فیکٹری کے اندر')}>
         {t(lang, 'See it being made', 'تیاری کے مناظر')}
       </SectionTitle>
-      <ul className="mt-8 grid gap-5 sm:grid-cols-2">
+      <ul className="mt-8 grid gap-5 sm:grid-cols-[4fr_3fr]">
         {LP_MEDIA.map((m, i) => {
-          // Portrait clips take the full height of two landscape ones beside them.
+          // A portrait clip sits beside two landscape ones; the 4:3 column split makes the heights match.
           const frame = m.portrait ? 'aspect-[3/4] sm:aspect-auto sm:min-h-0 sm:flex-1' : 'aspect-[4/3]';
           return (
             <li key={i} className={`reveal flex overflow-hidden rounded-3xl bg-navy-900 ring-1 ring-line ${m.portrait ? 'sm:row-span-2' : ''}`}>
               <figure className="flex w-full flex-col">
                 {m.kind === 'video' ? (
-                  <SilentVideo src={m.src} poster={m.poster} className={`${frame} w-full`} labels={{ play: t(lang, 'Play video', 'ویڈیو چلائیں'), pause: t(lang, 'Pause video', 'ویڈیو روکیں') }} />
+                  <SilentVideo src={m.src} poster={m.poster} className={`${frame} w-full`} labels={{ play: t(lang, 'Play video', 'ویڈیو چلائیں'), pause: t(lang, 'Pause video', 'ویڈیو روکیں'), full: t(lang, 'Watch full screen', 'پوری اسکرین پر دیکھیں') }} />
                 ) : (
                   <Image src={m.src} alt={m.alt[lang]} sizes="(min-width: 1024px) 26rem, (min-width: 640px) 45vw, 90vw" className={`${frame} w-full object-cover`} />
                 )}

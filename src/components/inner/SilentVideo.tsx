@@ -7,7 +7,7 @@ import { Icon } from '@/components/Icon';
  * A video that always plays without sound (factory clips are loud). No native controls, so there is
  * no volume button: one play/pause button over the picture instead. Nothing downloads until played.
  */
-export function SilentVideo({ src, poster, className = '', labels }: { src: string; poster?: string; className?: string; labels: { play: string; pause: string } }) {
+export function SilentVideo({ src, poster, className = '', labels }: { src: string; poster?: string; className?: string; labels: { play: string; pause: string; full: string } }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
 
@@ -35,7 +35,7 @@ export function SilentVideo({ src, poster, className = '', labels }: { src: stri
         onVolumeChange={(e) => {
           e.currentTarget.muted = true;
         }}
-        className="size-full bg-black object-cover"
+        className="size-full bg-black object-contain"
       />
       <button
         type="button"
@@ -49,6 +49,24 @@ export function SilentVideo({ src, poster, className = '', labels }: { src: stri
         >
           <Icon name={playing ? 'pause' : 'play'} className="size-7" strokeWidth={2.25} />
         </span>
+      </button>
+      <button
+        type="button"
+        onClick={() => {
+          const v = ref.current;
+          if (!v) return;
+          v.muted = true;
+          if (v.paused) void v.play();
+          // iPhone Safari only supports full screen on the video element itself.
+          const el = v as HTMLVideoElement & { webkitEnterFullscreen?: () => void };
+          if (el.requestFullscreen) void el.requestFullscreen().catch(() => el.webkitEnterFullscreen?.());
+          else el.webkitEnterFullscreen?.();
+        }}
+        aria-label={labels.full}
+        title={labels.full}
+        className="absolute end-3 top-3 grid size-10 place-items-center rounded-full bg-navy-900/70 text-white backdrop-blur transition hover:scale-110 hover:bg-navy-900"
+      >
+        <Icon name="expand" className="size-5" />
       </button>
     </div>
   );
