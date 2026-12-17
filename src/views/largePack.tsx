@@ -5,6 +5,7 @@ import logoShama from '@/assets/ecopack/clients/shama.png';
 import large from '@/assets/ecopack/products/large-bottles.jpg';
 import { Icon } from '@/components/Icon';
 import { InnerPage } from '@/components/inner/InnerPage';
+import { SilentVideo } from '@/components/inner/SilentVideo';
 import { ButtonLink } from '@/components/ui/Button';
 import { localize, type L, type Lang } from '@/content/i18n';
 import {
@@ -174,9 +175,7 @@ function Gallery({ lang }: { lang: Lang }) {
             <li key={i} className={`reveal flex overflow-hidden rounded-3xl bg-navy-900 ring-1 ring-line ${m.portrait ? 'sm:row-span-2' : ''}`}>
               <figure className="flex w-full flex-col">
                 {m.kind === 'video' ? (
-                  <video src={m.src} poster={m.poster} controls playsInline preload="none" className={`${frame} w-full bg-black object-cover`}>
-                    {t(lang, 'Your browser cannot play this video.', 'آپ کا براؤزر یہ ویڈیو نہیں چلا سکتا۔')}
-                  </video>
+                  <SilentVideo src={m.src} poster={m.poster} className={`${frame} w-full`} labels={{ play: t(lang, 'Play video', 'ویڈیو چلائیں'), pause: t(lang, 'Pause video', 'ویڈیو روکیں') }} />
                 ) : (
                   <Image src={m.src} alt={m.alt[lang]} sizes="(min-width: 1024px) 26rem, (min-width: 640px) 45vw, 90vw" className={`${frame} w-full object-cover`} />
                 )}
