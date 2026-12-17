@@ -167,20 +167,29 @@ function Gallery({ lang }: { lang: Lang }) {
         {t(lang, 'See it being made', 'تیاری کے مناظر')}
       </SectionTitle>
       <ul className="mt-8 grid gap-5 sm:grid-cols-2">
-        {LP_MEDIA.map((m, i) => (
-          <li key={i} className="reveal overflow-hidden rounded-3xl bg-navy-900 ring-1 ring-line">
-            <figure>
-              {m.kind === 'video' ? (
-                <video src={m.src} poster={m.poster} controls playsInline preload="metadata" className="aspect-video w-full bg-black object-cover">
-                  {t(lang, 'Your browser cannot play this video.', 'آپ کا براؤزر یہ ویڈیو نہیں چلا سکتا۔')}
-                </video>
-              ) : (
-                <Image src={m.src} alt={m.alt[lang]} sizes="(min-width: 1024px) 26rem, (min-width: 640px) 45vw, 90vw" className="aspect-video w-full object-cover" />
-              )}
-              {m.caption ? <figcaption className="px-5 py-4 text-sm text-white/80">{m.caption[lang]}</figcaption> : null}
-            </figure>
-          </li>
-        ))}
+        {LP_MEDIA.map((m, i) => {
+          // Portrait clips take the full height of two landscape ones beside them.
+          const frame = m.portrait ? 'aspect-[3/4] sm:aspect-auto sm:min-h-0 sm:flex-1' : 'aspect-[4/3]';
+          return (
+            <li key={i} className={`reveal flex overflow-hidden rounded-3xl bg-navy-900 ring-1 ring-line ${m.portrait ? 'sm:row-span-2' : ''}`}>
+              <figure className="flex w-full flex-col">
+                {m.kind === 'video' ? (
+                  <video src={m.src} poster={m.poster} controls playsInline preload="none" className={`${frame} w-full bg-black object-cover`}>
+                    {t(lang, 'Your browser cannot play this video.', 'آپ کا براؤزر یہ ویڈیو نہیں چلا سکتا۔')}
+                  </video>
+                ) : (
+                  <Image src={m.src} alt={m.alt[lang]} sizes="(min-width: 1024px) 26rem, (min-width: 640px) 45vw, 90vw" className={`${frame} w-full object-cover`} />
+                )}
+                {m.caption ? (
+                  <figcaption className="flex items-start gap-2.5 px-5 py-4 text-sm leading-relaxed text-white/85">
+                    <Icon name={m.kind === 'video' ? 'play' : 'zoom'} className="mt-0.5 size-4 shrink-0 text-lime-300" />
+                    {m.caption[lang]}
+                  </figcaption>
+                ) : null}
+              </figure>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );
