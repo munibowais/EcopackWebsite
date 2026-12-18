@@ -117,18 +117,30 @@
   to { opacity: 1; transform: none; }
 }
 
-/* Large-pack page: the liquid rises in the bottle drawings as they scroll into view. */
-@supports (animation-timeline: view()) {
-  .lp-fill {
-    animation: lp-fill linear both;
-    animation-timeline: view();
-    animation-range: entry 15% cover 50%;
-  }
-}
-@keyframes lp-fill {
-  from { transform: translateY(70px); }
-  to { transform: none; }
-}
+/* Large-pack page (views/largePack.tsx). Entrances run once each InViewGroup (.lp) scrolls into view;
+ * --d staggers them. Bubbles keep rising in the bottle drawings. */
+@keyframes lp-zoom { from { opacity: 0; transform: translateY(30px) scale(.95); } to { opacity: 1; transform: none; } }
+@keyframes lp-slide-s { from { opacity: 0; transform: translateX(-48px); } to { opacity: 1; transform: none; } }
+@keyframes lp-rise { from { opacity: 0; transform: translateY(70px); } to { opacity: 1; transform: none; } }
+@keyframes lp-fill { from { transform: translateY(70px); } to { transform: none; } }
+@keyframes lp-cap { 0% { opacity: 0; transform: translateY(-14px); } 60% { opacity: 1; transform: translateY(2px); } 100% { opacity: 1; transform: none; } }
+@keyframes lp-bubble { 0% { opacity: 0; translate: 0 0; } 15% { opacity: .8; } 100% { opacity: 0; translate: 0 -58px; } }
+.lp[data-armed] .lp-up { animation: csr-up .8s cubic-bezier(.22, 1, .36, 1) var(--d, 0s) both; }
+.lp[data-armed] .lp-zoom { animation: lp-zoom .9s cubic-bezier(.22, 1, .36, 1) var(--d, 0s) both; }
+.lp[data-armed] .lp-pop { animation: csr-pop .9s cubic-bezier(.34, 1.4, .64, 1) var(--d, 0s) both; }
+.lp[data-armed] .lp-bar { transform-origin: left; animation: csr-bar .9s cubic-bezier(.22, 1, .36, 1) var(--d, 0s) both; }
+[dir='rtl'] .lp[data-armed] .lp-bar { transform-origin: right; }
+.lp[data-armed] .lp-slide-s { animation: lp-slide-s .9s cubic-bezier(.22, 1, .36, 1) var(--d, 0s) both; }
+.lp[data-armed] .lp-slide-e { animation: csr-card .9s cubic-bezier(.22, 1, .36, 1) var(--d, 0s) both; }
+[dir='rtl'] .lp[data-armed] .lp-slide-s { animation-name: csr-card; }
+[dir='rtl'] .lp[data-armed] .lp-slide-e { animation-name: csr-card-rtl; }
+.lp[data-armed] .lp-line { transform-origin: top; animation: csr-line 1.6s .1s cubic-bezier(.65, 0, .35, 1) both; }
+.lp[data-armed] .lp-bottle { animation: lp-rise 1s cubic-bezier(.22, 1, .36, 1) var(--d, 0s) both; }
+.lp[data-armed] .lp-fill { animation: lp-fill 1.6s cubic-bezier(.22, 1, .36, 1) var(--d, 0s) both; }
+.lp[data-armed] .lp-cap { animation: lp-cap .6s cubic-bezier(.34, 1.4, .64, 1) var(--d, 0s) both; }
+.lp[data-armed]:not([data-inview]) :is(.lp-up, .lp-zoom, .lp-pop, .lp-bar, .lp-slide-s, .lp-slide-e, .lp-line, .lp-bottle, .lp-fill, .lp-cap) { animation-play-state: paused; }
+.lp-bob { animation: csr-bob 3.4s ease-in-out var(--d, 0s) infinite; }
+.lp-bubble { opacity: 0; animation: lp-bubble 3.6s ease-in var(--d, 0s) infinite; }
 
 /* Gentle decorative float for hero illustrations. */
 @keyframes float-y {
@@ -623,7 +635,8 @@ html[data-intro] .logo-target { animation: intro-hold 5s; }
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .reveal, .reveal-stagger > *, .reveal-zoom, .parallax-bg, .draw-y, .lp-fill { animation: none; opacity: 1; transform: none; }
+  .reveal, .reveal-stagger > *, .reveal-zoom, .parallax-bg, .draw-y { animation: none; opacity: 1; transform: none; }
+  .lp-bob, .lp-bubble { animation: none; }
   .marquee-track, .ring-spin, .badge-item, .prod-drift, .hero-in, .hero-caption, .hero-zoom, .hero-zoom-slow, .hero-timer, .careers-drift, .careers-wave, .beam::before, .office-grid, .office-ping, .office-pin, .office-ring, .office-float, .csr-chip, .csr-badge, .csr-bob, .csr-ripple, .csr-sheen, .csr-twinkle, .csr-spin, .csr-blob, .csr-beat, .csr-beat-ring, .csr-orbit, .csr-spark, .csr-hand-give, .csr-hand-take, .csr-hand-glow, .team-orbit, .team-orbit-rev, .team-bob, .team-flow, .pin-pulse, .bubble-rise { animation: none; }
   .nav-drop ul::before, .nav-drop-item, .nav-arrow, .fin-rise, .fin-pop, .fin-num, .fin-card-in, .fin-rule, .fin-nudge, .fin-watermark { animation: none !important; }
   .banner-fade > * { animation: none; opacity: 0; }
