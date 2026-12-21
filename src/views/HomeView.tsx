@@ -463,18 +463,19 @@ export function HomeView({ lang }: { lang: Lang }) {
       {/* ---------- Customer inquiries & investor grievance ---------- */}
       <section id="inquiries" aria-labelledby="inquiries-title" className="relative isolate overflow-hidden bg-brand-600 py-16 md:py-24">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-          {/* A business handshake (customers and vendors). On wide screens it fills the half beside the form so it stays visible;
+          {/* Two professionals in a client meeting (customers and vendors). On wide screens it fills the half beside the form so it stays visible;
               on phones it sits faintly behind everything. */}
           <div className="absolute inset-0 overflow-hidden lg:end-1/2">
-            <Image src={inquiriesBg} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="careers-drift object-cover object-center" />
+            <Image src={inquiriesBg} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="careers-drift object-cover object-[80%_center]" />
             <div className="absolute inset-0 bg-brand-700/85 lg:bg-brand-800/45" />
-            <div className="absolute inset-0 hidden bg-gradient-to-r from-transparent via-transparent to-brand-600 lg:block rtl:bg-gradient-to-l" />
+            <div className="absolute inset-0 hidden bg-gradient-to-r from-transparent from-70% to-brand-600 lg:block rtl:bg-gradient-to-l" />
+            <div className="absolute inset-x-0 bottom-0 hidden h-1/2 bg-gradient-to-t from-brand-900/70 to-transparent lg:block" />
           </div>
           <div className="csr-blob absolute -end-32 -top-32 size-[28rem] rounded-full bg-lime-400/15 blur-3xl" />
           <div className="csr-blob csr-blob-2 absolute -bottom-40 -end-32 size-[30rem] rounded-full bg-white/10 blur-3xl" />
         </div>
         <div className="container-page grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          <div className="reveal mx-auto max-w-3xl text-center lg:mx-0 lg:text-start">
+          <div className="reveal mx-auto max-w-3xl text-center lg:mx-0 lg:self-end lg:pe-8 lg:text-start">
             <h2 id="inquiries-title" className="text-h2 uppercase text-white [text-shadow:0_2px_16px_rgb(0_0_0/0.35)]">
               {FORMS_COPY.inquiryTitle[lang]}
             </h2>
