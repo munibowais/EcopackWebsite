@@ -3,32 +3,22 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Avatar, Card, DayBadge, LeaveStatusBadge, LeaveTypeTag, leaveBarTone } from '@/components/admin/ui';
 import { Icon } from '@/components/Icon';
-import {
-  LEAVE_LABEL,
-  attendanceHistory,
-  formatDate,
-  getEmployee,
-  gratuity,
-  leaveBalance,
-  leaveDays,
-  pkNow,
-  pkr,
-  serviceYears,
-  todayStatus,
-} from '@/content/admin/employees';
+import { LEAVE_LABEL, attendanceHistory, formatDate, gratuity, leaveBalance, leaveDays, pkNow, pkr, serviceYears, todayStatus } from '@/content/admin/employees';
+import { findEmployee } from '@/lib/admin/employeeStore';
 import { verifySession } from '@/lib/admin/session';
 
-type Props = { params: Promise<{ id: string }> };
+type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ added?: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const e = getEmployee((await params).id);
+  const e = await findEmployee((await params).id);
   return { title: e ? e.name : 'Employee not found' };
 }
 
-export default async function EmployeeProfilePage({ params }: Props) {
+export default async function EmployeeProfilePage({ params, searchParams }: Props) {
   await verifySession();
-  const e = getEmployee((await params).id);
+  const e = await findEmployee((await params).id);
   if (!e) notFound();
+  const added = (await searchParams).added === '1';
 
   const now = pkNow();
   const status = todayStatus(e, now);
@@ -39,8 +29,18 @@ export default async function EmployeeProfilePage({ params }: Props) {
 
   const facts: [string, React.ReactNode][] = [
     ['Employee ID', e.id],
-    ['Email', <a key="m" href={`mailto:${e.email}`} className="text-brand-700 hover:underline">{e.email}</a>],
-    ['Phone', <span key="p" dir="ltr">{e.phone}</span>],
+    [
+      'Email',
+      <a key="m" href={`mailto:${e.email}`} className="text-brand-700 hover:underline">
+        {e.email}
+      </a>,
+    ],
+    [
+      'Phone',
+      <span key="p" dir="ltr">
+        {e.phone}
+      </span>,
+    ],
     ['Age', `${e.age} years`],
     ['Department', e.department],
     ['Location', e.location],
@@ -53,6 +53,15 @@ export default async function EmployeeProfilePage({ params }: Props) {
       <Link href="/admin/employees" className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-700 hover:underline">
         <Icon name="arrow-right" className="size-4 rotate-180" /> All employees
       </Link>
+
+      {added ? (
+        <p role="status" className="ad-swap mb-6 flex items-center gap-3 rounded-2xl bg-brand-50 px-4 py-3 font-medium text-brand-800 ring-1 ring-brand-200">
+          <span className="ad-pop grid size-8 shrink-0 place-items-center rounded-full bg-brand-500 text-white">
+            <Icon name="check" className="size-4" strokeWidth={2.5} />
+          </span>
+          {e.name} has been added as {e.id}.
+        </p>
+      ) : null}
 
       {/* Profile header */}
       <section className="relative isolate overflow-hidden rounded-3xl bg-navy-900 p-6 text-white md:p-8">
@@ -154,6 +163,7 @@ export default async function EmployeeProfilePage({ params }: Props) {
               </li>
             ))}
           </ul>
+          {history.length === 0 ? <p className="text-sm text-muted">No attendance yet. Joined {formatDate(e.joined)}.</p> : null}
         </Card>
       </div>
 

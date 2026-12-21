@@ -3,14 +3,17 @@ import Link from 'next/link';
 import { Avatar, Card, DayBadge, LeaveStatusBadge, LeaveTypeTag, PageHeader } from '@/components/admin/ui';
 import { Icon } from '@/components/Icon';
 import { CountUp } from '@/components/inner/CountUp';
-import { DEPARTMENTS, EMPLOYEES, formatDate, leaveDays, pkNow, todayStatus } from '@/content/admin/employees';
+import { formatDate, leaveDays, pkNow, todayStatus } from '@/content/admin/employees';
 import { FINANCIAL_REPORTS } from '@/content/investors';
+import { departmentsOf, listEmployees } from '@/lib/admin/employeeStore';
 import { verifySession } from '@/lib/admin/session';
 
 export const metadata: Metadata = { title: 'Dashboard' };
 
 export default async function DashboardPage() {
   const session = await verifySession();
+  const EMPLOYEES = await listEmployees();
+  const DEPARTMENTS = departmentsOf(EMPLOYEES);
   const now = pkNow();
   const today = EMPLOYEES.map((e) => ({ e, status: todayStatus(e, now) }));
   const count = (s: string) => today.filter((t) => t.status === s).length;

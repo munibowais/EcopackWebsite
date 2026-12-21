@@ -26,3 +26,6 @@ Thumbs.db
 npm-debug.log*
 .vercel
 .claude/settings.local.json
+
+# employees added in the staff portal (server data, not source)
+/data/

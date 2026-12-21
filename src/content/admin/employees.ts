@@ -108,10 +108,6 @@ export function pkNow(): Date {
   return new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Karachi' }));
 }
 
-export function getEmployee(id: string): Employee | undefined {
-  return EMPLOYEES.find((e) => e.id === id);
-}
-
 export const leaveDays = (a: Pick<LeaveApplication, 'from' | 'to'>) =>
   Math.round((Date.parse(a.to) - Date.parse(a.from)) / 86_400_000) + 1;
 
@@ -182,6 +178,7 @@ export function attendanceHistory(e: Employee, days = 10, now = pkNow()): Attend
     const d = new Date(now);
     d.setDate(d.getDate() - i);
     const date = iso(d);
+    if (date < e.joined) break; // nothing before the joining date
     const weekday = weekdayOf(d);
     const rnd = seeded(`${e.id}:${date}`);
     if (weekday === e.offDay) out.push({ date, weekday, status: 'off-day', punchIn: null, punchOut: null });
@@ -200,8 +197,6 @@ export function attendanceHistory(e: Employee, days = 10, now = pkNow()): Attend
   }
   return out;
 }
-
-export const DEPARTMENTS = [...new Set(EMPLOYEES.map((e) => e.department))].sort();
 
 export const pkr = (n: number) => `PKR ${n.toLocaleString('en-PK')}`;
 export const formatDate = (isoDate: string) =>

@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Avatar, LeaveStatusBadge, LeaveTypeTag, PageHeader } from '@/components/admin/ui';
-import { EMPLOYEES, LEAVE_LABEL, formatDate, leaveDays, type LeaveStatus, type LeaveType } from '@/content/admin/employees';
+import { LEAVE_LABEL, formatDate, leaveDays, type LeaveStatus, type LeaveType } from '@/content/admin/employees';
+import { listEmployees } from '@/lib/admin/employeeStore';
 import { verifySession } from '@/lib/admin/session';
 
 export const metadata: Metadata = { title: 'Leave applications' };
@@ -10,7 +11,7 @@ const ORDER: Record<LeaveStatus, number> = { pending: 0, approved: 1, rejected: 
 
 export default async function LeavesPage() {
   await verifySession();
-  const all = EMPLOYEES.flatMap((e) => e.applications.map((a) => ({ e, a }))).sort(
+  const all = (await listEmployees()).flatMap((e) => e.applications.map((a) => ({ e, a }))).sort(
     (x, y) => ORDER[x.a.status] - ORDER[y.a.status] || y.a.from.localeCompare(x.a.from),
   );
   const daysBy = (t: LeaveType) => all.filter(({ a }) => a.type === t && a.status === 'approved').reduce((n, { a }) => n + leaveDays(a), 0);
