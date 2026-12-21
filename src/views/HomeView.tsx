@@ -463,12 +463,12 @@ export function HomeView({ lang }: { lang: Lang }) {
       {/* ---------- Customer inquiries & investor grievance ---------- */}
       <section id="inquiries" aria-labelledby="inquiries-title" className="relative isolate overflow-hidden bg-brand-600 py-16 md:py-24">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-          {/* Two professionals in a client meeting (customers and vendors). On wide screens it fills the half beside the form so it stays visible;
+          {/* Two businessmen shaking hands over a contract (customers and vendors). On wide screens it fills the half beside the form so it stays visible;
               on phones it sits faintly behind everything. */}
           <div className="absolute inset-0 overflow-hidden lg:end-1/2">
-            <Image src={inquiriesBg} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="careers-drift object-cover object-[80%_center]" />
+            <Image src={inquiriesBg} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="careers-drift object-cover object-[45%_center]" />
             <div className="absolute inset-0 bg-brand-700/85 lg:bg-brand-800/45" />
-            <div className="absolute inset-0 hidden bg-gradient-to-r from-transparent from-70% to-brand-600 lg:block rtl:bg-gradient-to-l" />
+            <div className="absolute inset-0 hidden bg-gradient-to-r from-transparent from-80% to-brand-600 lg:block rtl:bg-gradient-to-l" />
             <div className="absolute inset-x-0 bottom-0 hidden h-1/2 bg-gradient-to-t from-brand-900/70 to-transparent lg:block" />
           </div>
           <div className="csr-blob absolute -end-32 -top-32 size-[28rem] rounded-full bg-lime-400/15 blur-3xl" />
