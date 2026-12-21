@@ -11,6 +11,7 @@ import aboutBg from '@/assets/ecopack/theme/about-bg.jpg';
 import careersBg from '@/assets/ecopack/theme/careers-bg.png';
 import productsBottles from '@/assets/ecopack/theme/products-bottles.jpg';
 import productsPreforms from '@/assets/ecopack/theme/products-preforms.jpg';
+import { Bubbles } from '@/components/ui/Bubbles';
 import { ClientLogos } from '@/components/ecopack/ClientLogos';
 import { CountUp } from '@/components/ecopack/CountUp';
 import { InquiryForm, WhistleForm } from '@/components/ecopack/ContactForms';
@@ -90,6 +91,7 @@ export function HomeView({ lang }: { lang: Lang }) {
       <section id="about-us" aria-labelledby="about-title" className="relative isolate overflow-hidden bg-navy-900 text-white">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
           <div className="csr-blob absolute -start-40 top-1/4 size-[30rem] rounded-full bg-brand-500/20 blur-3xl" />
+          <Bubbles inside />
         </div>
         <div className="container-page section-y">
           <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
@@ -226,6 +228,7 @@ export function HomeView({ lang }: { lang: Lang }) {
               style={{ insetInlineStart: `${left}%`, animationDelay: `${i * 1.9}s`, width: `${10 + (i % 3) * 8}px`, height: `${10 + (i % 3) * 8}px` }}
             />
           ))}
+          <Bubbles inside count={12} />
         </div>
 
         <InViewGroup className="csr container-page section-y grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
@@ -307,6 +310,7 @@ export function HomeView({ lang }: { lang: Lang }) {
             <div className="beam reveal relative isolate overflow-hidden rounded-3xl bg-brand-600 p-8 text-white md:p-10">
               <div aria-hidden="true" className="csr-blob absolute -end-16 -top-16 -z-10 size-56 rounded-full bg-white/10" />
               <div aria-hidden="true" className="csr-blob csr-blob-2 absolute -bottom-20 -start-10 -z-10 size-48 rounded-full bg-lime-400/20" />
+              <Bubbles count={10} tone="bg-white/20" />
               <h3 className="flex items-center gap-3 text-2xl font-bold text-white">
                 <Icon name="factory" className="office-float size-7 text-lime-300" />
                 {REGISTERED_OFFICE.title[lang]}
@@ -344,6 +348,7 @@ export function HomeView({ lang }: { lang: Lang }) {
             <div className="csr-blob absolute -start-24 -top-32 size-[26rem] rounded-full bg-brand-500/25 blur-3xl" />
             <div className="csr-blob csr-blob-2 absolute -bottom-32 -end-24 size-[24rem] rounded-full bg-lime-400/15 blur-3xl" />
             <div className="office-grid absolute inset-0" />
+            <Bubbles inside />
           </div>
           <InViewGroup className="offices container-page">
             <ul className="grid gap-6 md:grid-cols-3">
@@ -398,6 +403,7 @@ export function HomeView({ lang }: { lang: Lang }) {
               <div className="absolute inset-0 bg-gradient-to-r from-navy-900 via-navy-900/85 to-brand-800/70 rtl:bg-gradient-to-l" />
               <div className="csr-blob absolute -end-24 -top-24 size-80 rounded-full bg-lime-400/20 blur-3xl" />
               <div className="csr-blob csr-blob-2 absolute -bottom-32 start-1/3 size-80 rounded-full bg-brand-500/30 blur-3xl" />
+              <Bubbles inside />
             </div>
 
             <div className="grid items-center gap-12 px-5 py-10 sm:p-12 lg:grid-cols-[1.25fr_1fr] lg:p-16">
@@ -451,6 +457,7 @@ export function HomeView({ lang }: { lang: Lang }) {
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
           <div className="csr-blob absolute -start-32 -top-32 size-[28rem] rounded-full bg-lime-400/15 blur-3xl" />
           <div className="csr-blob csr-blob-2 absolute -bottom-40 -end-32 size-[30rem] rounded-full bg-white/10 blur-3xl" />
+          <Bubbles inside tone="bg-white/20" />
         </div>
         <div className="container-page">
           <div className="reveal mx-auto max-w-3xl text-center">
@@ -502,6 +509,7 @@ export function HomeView({ lang }: { lang: Lang }) {
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
           <div className="csr-blob absolute -start-32 -top-32 size-[28rem] rounded-full bg-lime-400/15 blur-3xl" />
           <div className="csr-blob csr-blob-2 absolute -bottom-40 -end-32 size-[30rem] rounded-full bg-white/10 blur-3xl" />
+          <Bubbles inside tone="bg-white/20" />
         </div>
         <div className="container-page">
           <div className="reveal mx-auto max-w-3xl text-center">
