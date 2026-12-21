@@ -9,7 +9,8 @@ import strategyIcon from '@/assets/ecopack/icons/strategy.png';
 import tubeIcon from '@/assets/ecopack/icons/tube-icon.png';
 import aboutBg from '@/assets/ecopack/theme/about-bg.jpg';
 import careersBg from '@/assets/ecopack/theme/careers-bg.png';
-import meetingPhoto from '@/assets/ecopack/banners/corporate.jpg';
+// Stock photo (Unsplash licence: free for commercial use, no credit needed).
+import inquiriesBg from '@/assets/ecopack/theme/inquiries-bg.jpg';
 import productsBottles from '@/assets/ecopack/theme/products-bottles.jpg';
 import productsPreforms from '@/assets/ecopack/theme/products-preforms.jpg';
 import { Bubbles } from '@/components/ui/Bubbles';
@@ -462,8 +463,8 @@ export function HomeView({ lang }: { lang: Lang }) {
       {/* ---------- Customer inquiries & investor grievance ---------- */}
       <section id="inquiries" aria-labelledby="inquiries-title" className="relative isolate overflow-hidden bg-brand-600 py-16 md:py-24">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-          {/* EcoPack's team meeting with customers' bottles on the shelf, under a green wash so the form stays readable. */}
-          <Image src={meetingPhoto} alt="" fill sizes="100vw" className="careers-drift scale-110 object-cover object-center blur-[3px]" />
+          {/* A busy warehouse (supply and vendors), under a green wash so the form stays readable. */}
+          <Image src={inquiriesBg} alt="" fill sizes="100vw" className="careers-drift object-cover object-center" />
           <div className="absolute inset-0 bg-gradient-to-b from-brand-700/90 via-brand-600/80 to-brand-700/90" />
           <div className="csr-blob absolute -start-32 -top-32 size-[28rem] rounded-full bg-lime-400/15 blur-3xl" />
           <div className="csr-blob csr-blob-2 absolute -bottom-40 -end-32 size-[30rem] rounded-full bg-white/10 blur-3xl" />
