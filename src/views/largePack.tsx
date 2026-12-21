@@ -8,7 +8,7 @@ import { Icon } from '@/components/Icon';
 import { CountUp } from '@/components/inner/CountUp';
 import { ScrollProgress, Tilt } from '@/components/inner/Motion';
 import { InnerPage } from '@/components/inner/InnerPage';
-import { SilentVideo } from '@/components/inner/SilentVideo';
+import { VideoShowcase } from '@/components/inner/VideoShowcase';
 import { ButtonLink } from '@/components/ui/Button';
 import { localize, type L, type Lang } from '@/content/i18n';
 import { LP_CLOSING, LP_INTRO, LP_MEDIA, LP_OIL, LP_PARTS, LP_START, LP_STATS, LP_TIMELINE, LP_WATER, type Brand } from '@/content/largePack';
@@ -251,48 +251,17 @@ function Gallery({ lang }: { lang: Lang }) {
       <SectionTitle id="lp-gallery" kicker={t(lang, 'On the factory floor', 'فیکٹری کے اندر')}>
         {t(lang, 'See it being made', 'تیاری کے مناظر')}
       </SectionTitle>
-      <InViewGroup className="lp">
-        {/* Green panel; the videos fill their cards edge to edge. The 9:8 column split makes the upright clip
-            about as tall as the two landscape clips stacked beside it. */}
-        <div className="relative isolate mt-7 overflow-hidden rounded-3xl bg-gradient-to-br from-brand-500 via-brand-600 to-brand-800 p-3 shadow-xl shadow-brand-900/20 sm:p-4">
-          <div aria-hidden="true" className="csr-blob absolute -end-20 -top-20 -z-10 size-72 rounded-full bg-lime-300/25 blur-3xl" />
-          <ul className="grid gap-3 sm:grid-cols-[9fr_8fr] sm:gap-4">
-            {LP_MEDIA.map((m, i) => {
-              const frame = m.portrait ? 'aspect-[3/4] sm:aspect-auto sm:h-full' : 'aspect-[4/3]';
-              const caption = m.caption?.[lang];
-              return (
-                <li
-                  key={i}
-                  className={`lp-wipe overflow-hidden rounded-2xl bg-brand-900 shadow-xl shadow-brand-900/30 ring-1 ring-white/25 transition duration-500 hover:-translate-y-1 hover:shadow-2xl hover:shadow-brand-900/40 hover:ring-lime-300/70 ${m.portrait ? 'sm:row-span-2' : ''}`}
-                  style={d(0.1 + i * 0.25)}
-                >
-                  {m.kind === 'video' ? (
-                    <SilentVideo
-                      src={m.src}
-                      poster={m.poster}
-                      caption={caption}
-                      fit="cover"
-                      className={`${frame} w-full`}
-                      labels={{
-                        play: t(lang, 'Play video', 'ویڈیو چلائیں'),
-                        pause: t(lang, 'Pause video', 'ویڈیو روکیں'),
-                        full: t(lang, 'Watch full screen', 'پوری اسکرین پر دیکھیں'),
-                      }}
-                    />
-                  ) : (
-                    <figure className={`relative ${frame} w-full`}>
-                      <Image src={m.src} alt={m.alt[lang]} fill sizes="(min-width: 1024px) 26rem, (min-width: 640px) 45vw, 90vw" className="lp-video object-cover" />
-                      {caption ? (
-                        <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-900/90 via-brand-900/45 to-transparent px-5 pb-4 pt-16 text-sm font-medium text-white">
-                          {caption}
-                        </figcaption>
-                      ) : null}
-                    </figure>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
+      <InViewGroup className="lp mt-7">
+        <div className="lp-zoom">
+          <VideoShowcase
+            clips={LP_MEDIA.map((m) => ({ src: m.src, poster: m.poster, title: m.title[lang], caption: m.caption[lang] }))}
+            labels={{
+              play: t(lang, 'Play video', 'ویڈیو چلائیں'),
+              pause: t(lang, 'Pause video', 'ویڈیو روکیں'),
+              full: t(lang, 'Watch full screen', 'پوری اسکرین پر دیکھیں'),
+              step: t(lang, 'Step', 'مرحلہ'),
+            }}
+          />
         </div>
       </InViewGroup>
     </section>
