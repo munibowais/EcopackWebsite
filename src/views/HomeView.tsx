@@ -463,20 +463,24 @@ export function HomeView({ lang }: { lang: Lang }) {
       {/* ---------- Customer inquiries & investor grievance ---------- */}
       <section id="inquiries" aria-labelledby="inquiries-title" className="relative isolate overflow-hidden bg-brand-600 py-16 md:py-24">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-          {/* A busy warehouse (supply and vendors), under a green wash so the form stays readable. */}
-          <Image src={inquiriesBg} alt="" fill sizes="100vw" className="careers-drift object-cover object-center" />
-          <div className="absolute inset-0 bg-gradient-to-b from-brand-700/90 via-brand-600/80 to-brand-700/90" />
-          <div className="csr-blob absolute -start-32 -top-32 size-[28rem] rounded-full bg-lime-400/15 blur-3xl" />
+          {/* A business handshake (customers and vendors). On wide screens it fills the half beside the form so it stays visible;
+              on phones it sits faintly behind everything. */}
+          <div className="absolute inset-0 overflow-hidden lg:end-1/2">
+            <Image src={inquiriesBg} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="careers-drift object-cover object-center" />
+            <div className="absolute inset-0 bg-brand-700/85 lg:bg-brand-800/45" />
+            <div className="absolute inset-0 hidden bg-gradient-to-r from-transparent via-transparent to-brand-600 lg:block rtl:bg-gradient-to-l" />
+          </div>
+          <div className="csr-blob absolute -end-32 -top-32 size-[28rem] rounded-full bg-lime-400/15 blur-3xl" />
           <div className="csr-blob csr-blob-2 absolute -bottom-40 -end-32 size-[30rem] rounded-full bg-white/10 blur-3xl" />
         </div>
-        <div className="container-page">
-          <div className="reveal mx-auto max-w-3xl text-center">
-            <h2 id="inquiries-title" className="text-h2 uppercase text-white">
+        <div className="container-page grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div className="reveal mx-auto max-w-3xl text-center lg:mx-0 lg:text-start">
+            <h2 id="inquiries-title" className="text-h2 uppercase text-white [text-shadow:0_2px_16px_rgb(0_0_0/0.35)]">
               {FORMS_COPY.inquiryTitle[lang]}
             </h2>
-            <p className="mt-3 text-lg text-white/85">{FORMS_COPY.inquiryIntro[lang]}</p>
+            <p className="mt-3 text-lg text-white/90 [text-shadow:0_1px_10px_rgb(0_0_0/0.4)]">{FORMS_COPY.inquiryIntro[lang]}</p>
           </div>
-          <div className="reveal mx-auto mt-10 max-w-3xl rounded-[2rem] bg-white p-6 shadow-[0_40px_80px_-40px_rgb(0_0_0/0.5)] md:p-10">
+          <div className="reveal mx-auto w-full max-w-3xl rounded-[2rem] bg-white p-6 shadow-[0_40px_80px_-40px_rgb(0_0_0/0.5)] md:p-10">
             <InquiryForm lang={lang} />
           </div>
         </div>
