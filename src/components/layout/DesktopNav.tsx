@@ -15,7 +15,7 @@ function isActive(item: NavItem, current: string): boolean {
 }
 
 const linkBase =
-  'relative inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2 py-2 transition-colors hover:text-brand-600 data-pending:cursor-default';
+  'relative inline-flex items-center gap-1 whitespace-nowrap rounded-md px-1.5 py-2 min-[1460px]:px-2 transition-colors hover:text-brand-600 data-pending:cursor-default';
 const underline =
   'after:absolute after:inset-x-2 after:-bottom-0.5 after:h-0.5 after:origin-center after:scale-x-0 after:rounded-full after:bg-lime-400 after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 data-[active]:after:scale-x-100';
 

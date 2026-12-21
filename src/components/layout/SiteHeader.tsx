@@ -15,7 +15,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
     <HeaderShell>
       {/* Top bar */}
       <div className="bg-brand-500 text-sm text-white/90">
-        <div className="container-page flex h-11 items-center justify-between gap-4">
+        <div className="container-page flex h-11 max-w-[90rem] items-center justify-between gap-4">
           <p className="hidden items-center gap-2 md:flex">
             <span className="relative flex size-2" aria-hidden="true">
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-lime-400 opacity-60 motion-reduce:hidden" />
@@ -34,11 +34,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
                 </li>
               ))}
             </ul>
-            <a
-              href={`tel:${SITE.contact.phoneHref}`}
-              className="inline-flex items-center gap-1.5 font-semibold text-white transition-colors hover:text-lime-300"
-              dir="ltr"
-            >
+            <a href={`tel:${SITE.contact.phoneHref}`} className="inline-flex items-center gap-1.5 font-semibold text-white transition-colors hover:text-lime-300" dir="ltr">
               <Icon name="phone" className="size-4 text-lime-400" /> {SITE.contact.phone}
             </a>
           </div>
@@ -47,10 +43,32 @@ export function SiteHeader({ lang }: { lang: Lang }) {
 
       {/* Main bar */}
       <div className="border-b border-line bg-white/95 backdrop-blur transition-shadow duration-300 supports-[backdrop-filter]:bg-white/85 group-data-[scrolled]/header:shadow-[0_10px_30px_-18px_rgb(10_28_20/0.35)]">
-        <div className="container-page flex h-20 items-center justify-between gap-6 transition-[height] duration-300 group-data-[scrolled]/header:h-[4.25rem]">
+        <div className="container-page flex h-20 max-w-[90rem] items-center justify-between gap-6 transition-[height] duration-300 group-data-[scrolled]/header:h-[4.25rem]">
           <Logo className="logo-target" svgClassName="h-11 w-auto md:h-12" homeHref={home} label={lang === 'ur' ? `${SITE_UR.legalName} — ${UI.home.ur}` : undefined} />
-          <DesktopNav items={NAVIGATION} lang={lang} />
-          <MobileMenu items={NAVIGATION} utility={UTILITY_NAV} lang={lang} />
+          <div className="flex items-center gap-3">
+            <DesktopNav items={NAVIGATION} lang={lang} />
+            {/* Plain link with hrefLang: the staff portal is English-only and has no /ur version. */}
+            <span className="relative inline-flex shrink-0">
+              <span aria-hidden="true" className="csr-ripple absolute inset-0 rounded-full bg-brand-500/35" />
+              <a
+                href="/admin/login"
+                hrefLang="en"
+                rel="nofollow"
+                aria-label={lang === 'ur' ? 'اسٹاف لاگ اِن' : 'Staff login'}
+                title={lang === 'ur' ? 'اسٹاف لاگ اِن' : 'Staff login'}
+                className="group/login relative isolate inline-flex h-11 items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-brand-500 to-brand-700 px-3.5 font-semibold text-white xl:max-[1460px]:px-3.5 shadow-lg shadow-brand-600/30 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-brand-600/40 sm:px-5"
+              >
+                <span aria-hidden="true" className="csr-sheen pointer-events-none absolute inset-y-0 -start-1/3 -z-10 w-1/3 bg-gradient-to-r from-transparent via-white/40 to-transparent" />
+                <Icon name="lock" className="login-lock size-4" />
+                <span className="hidden sm:inline xl:max-[1460px]:hidden">{lang === 'ur' ? 'لاگ اِن' : 'Login'}</span>
+                <Icon
+                  name="arrow-right"
+                  className="hidden size-4 transition-transform duration-300 group-hover/login:translate-x-1 sm:block xl:max-[1460px]:hidden rtl:-scale-x-100 rtl:group-hover/login:-translate-x-1"
+                />
+              </a>
+            </span>
+            <MobileMenu items={NAVIGATION} utility={UTILITY_NAV} lang={lang} />
+          </div>
         </div>
       </div>
     </HeaderShell>

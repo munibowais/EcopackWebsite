@@ -135,13 +135,6 @@ export function SiteFooter({ lang }: { lang: Lang }) {
                 {UI.sitemap[lang]}
               </NavLink>
             </li>
-            <li>
-              {/* Plain link with hrefLang: the staff portal is English-only and has no /ur version. */}
-              <a href="/admin/login" hrefLang="en" className={`${linkClass} inline-flex items-center gap-1.5`} rel="nofollow">
-                <Icon name="lock" className="size-3.5" />
-                {lang === 'ur' ? 'اسٹاف لاگ اِن' : 'Staff login'}
-              </a>
-            </li>
           </ul>
         </div>
       </div>

@@ -472,6 +472,8 @@ html[data-intro] .logo-target { animation: intro-hold 5s; }
 .csr-ripple { animation: csr-ripple 3.3s ease-out infinite; }
 @keyframes csr-sheen { 0% { transform: translateX(0) skewX(-18deg); } 30%, 100% { transform: translateX(650%) skewX(-18deg); } }
 .csr-sheen { animation: csr-sheen 5s ease-in-out infinite; }
+@keyframes login-wiggle { 0%, 100% { rotate: 0deg; } 20% { rotate: -14deg; } 40% { rotate: 12deg; } 60% { rotate: -8deg; } 80% { rotate: 4deg; } }
+.group\/login:hover .login-lock { animation: login-wiggle .6s ease-in-out; }
 [dir='rtl'] .csr-sheen { animation-name: csr-sheen-rtl; }
 @keyframes csr-sheen-rtl { 0% { transform: translateX(0) skewX(18deg); } 30%, 100% { transform: translateX(-650%) skewX(18deg); } }
 @keyframes csr-twinkle { 0%, 100% { opacity: 0; transform: scale(.4); } 50% { opacity: .9; transform: scale(1); } }
@@ -696,7 +698,7 @@ html[data-intro] .logo-target { animation: intro-hold 5s; }
     transition-duration: 0.01ms !important;
   }
   .reveal, .reveal-stagger > *, .reveal-zoom, .parallax-bg, .draw-y { animation: none; opacity: 1; transform: none; }
-  .vs-fade, .vs-eq, .lp-bob, .lp-bubble, .lp-float, .lp-shimmer, .ad-page > *, .ad-stagger > *, .ad-pop, .ad-bar, .ad-shake, .ad-swap, .ad-skel { animation: none; }
+  .vs-fade, .vs-eq, .login-lock, .lp-bob, .lp-bubble, .lp-float, .lp-shimmer, .ad-page > *, .ad-stagger > *, .ad-pop, .ad-bar, .ad-shake, .ad-swap, .ad-skel { animation: none; }
   .lp-float { display: none; }
   .lp-shimmer { color: #fff; background: none; }
   .tilt { transform: none !important; }
