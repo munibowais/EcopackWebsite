@@ -231,25 +231,28 @@ function Gallery({ lang }: { lang: Lang }) {
       <InViewGroup className="lp">
         <ul className="mt-7 grid gap-5 sm:grid-cols-[4fr_3fr]">
           {LP_MEDIA.map((m, i) => {
-            // A portrait clip sits beside two landscape ones; the 4:3 column split makes the heights match.
-            const frame = m.portrait ? 'aspect-[3/4] sm:aspect-auto sm:min-h-0 sm:flex-1' : 'aspect-[4/3]';
+            // A portrait clip sits beside two landscape ones. Its height is capped to about three quarters of
+            // the window, so the whole picture is always on screen; any spare room around it is black.
+            const frame = m.portrait ? 'aspect-[3/4] w-full max-w-[calc(76svh*0.75)]' : 'aspect-[4/3] w-full';
             return (
               <li key={i} className={`lp-zoom flex overflow-hidden rounded-3xl bg-navy-900 ring-1 ring-line ${m.portrait ? 'sm:row-span-2' : ''}`} style={d(i * 0.15)}>
                 <figure className="flex w-full flex-col">
-                  {m.kind === 'video' ? (
-                    <SilentVideo
-                      src={m.src}
-                      poster={m.poster}
-                      className={`${frame} w-full`}
-                      labels={{
-                        play: t(lang, 'Play video', 'ویڈیو چلائیں'),
-                        pause: t(lang, 'Pause video', 'ویڈیو روکیں'),
-                        full: t(lang, 'Watch full screen', 'پوری اسکرین پر دیکھیں'),
-                      }}
-                    />
-                  ) : (
-                    <Image src={m.src} alt={m.alt[lang]} sizes="(min-width: 1024px) 26rem, (min-width: 640px) 45vw, 90vw" className={`${frame} w-full object-cover`} />
-                  )}
+                  <div className="grid flex-1 place-items-center bg-black">
+                    {m.kind === 'video' ? (
+                      <SilentVideo
+                        src={m.src}
+                        poster={m.poster}
+                        className={frame}
+                        labels={{
+                          play: t(lang, 'Play video', 'ویڈیو چلائیں'),
+                          pause: t(lang, 'Pause video', 'ویڈیو روکیں'),
+                          full: t(lang, 'Watch full screen', 'پوری اسکرین پر دیکھیں'),
+                        }}
+                      />
+                    ) : (
+                      <Image src={m.src} alt={m.alt[lang]} sizes="(min-width: 1024px) 26rem, (min-width: 640px) 45vw, 90vw" className={`${frame} object-cover`} />
+                    )}
+                  </div>
                   {m.caption ? (
                     <figcaption className="flex items-start gap-2.5 px-5 py-4 text-sm leading-relaxed text-white/85">
                       <Icon name={m.kind === 'video' ? 'play' : 'zoom'} className="mt-0.5 size-4 shrink-0 text-lime-300" />

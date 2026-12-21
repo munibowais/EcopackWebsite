@@ -42,13 +42,18 @@ export function SilentVideo({ src, poster, className = '', labels }: { src: stri
         onClick={toggle}
         aria-label={playing ? labels.pause : labels.play}
         aria-pressed={playing}
-        className="absolute inset-0 grid place-items-center bg-navy-900/20 transition hover:bg-navy-900/10 aria-pressed:bg-transparent"
+        className={`absolute inset-0 grid place-items-center transition ${playing ? 'cursor-pointer' : 'bg-navy-900/20 hover:bg-navy-900/10'}`}
       >
-        <span
-          className={`grid size-16 place-items-center rounded-full bg-lime-400 text-navy-900 shadow-xl shadow-black/30 transition group-hover:scale-110 ${playing ? 'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100' : ''}`}
-        >
-          <Icon name={playing ? 'pause' : 'play'} className="size-7" strokeWidth={2.25} />
-        </span>
+        {/* Big play button only while stopped; nothing covers the picture while it plays. */}
+        {playing ? (
+          <span className="absolute bottom-3 start-3 grid size-9 place-items-center rounded-full bg-navy-900/70 text-white opacity-0 backdrop-blur transition group-hover:opacity-100 group-focus-within:opacity-100">
+            <Icon name="pause" className="size-4" strokeWidth={2.25} />
+          </span>
+        ) : (
+          <span className="grid size-16 place-items-center rounded-full bg-lime-400 text-navy-900 shadow-xl shadow-black/30 transition group-hover:scale-110">
+            <Icon name="play" className="size-7" strokeWidth={2.25} />
+          </span>
+        )}
       </button>
       <button
         type="button"
@@ -64,7 +69,7 @@ export function SilentVideo({ src, poster, className = '', labels }: { src: stri
         }}
         aria-label={labels.full}
         title={labels.full}
-        className="absolute end-3 top-3 grid size-10 place-items-center rounded-full bg-navy-900/70 text-white backdrop-blur transition hover:scale-110 hover:bg-navy-900"
+        className={`absolute end-3 top-3 grid size-10 place-items-center rounded-full bg-navy-900/70 text-white backdrop-blur transition hover:scale-110 hover:bg-navy-900 ${playing ? 'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100' : ''}`}
       >
         <Icon name="expand" className="size-5" />
       </button>
