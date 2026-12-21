@@ -48,7 +48,7 @@ export const LATE_GRACE_MIN = 10;
 
 export const EMPLOYEES: Employee[] = [
   {
-    id: 'EP-1001', name: 'Sajid Ramzan', designation: 'Production Manager', department: 'Production', location: 'Hattar Plant',
+    id: 'EP-1001', name: 'Sajid Ramzan', designation: 'Manager Store and Dispatch', department: 'Store & Dispatch', location: 'Hattar Plant',
     email: 'sajid.ramzan@ecopack.example', phone: '+92 300 0000101', age: 41, joined: '2011-04-04', basicSalary: 285000,
     offDay: 'Sunday', shiftStart: '09:00', shiftEnd: '17:00', punchIn: '08:48', leaveUsed: { casual: 4, annual: 9, medical: 1 },
     applications: [
@@ -57,7 +57,7 @@ export const EMPLOYEES: Employee[] = [
     ],
   },
   {
-    id: 'EP-1002', name: 'Rizwan', designation: 'Shift Supervisor — Preforms', department: 'Production', location: 'Hattar Plant',
+    id: 'EP-1002', name: 'Rizwan', designation: 'Manager Supply Chain', department: 'Supply Chain', location: 'Hattar Plant',
     email: 'rizwan@ecopack.example', phone: '+92 300 0000102', age: 34, joined: '2016-08-15', basicSalary: 142000,
     offDay: 'Friday', shiftStart: '09:00', shiftEnd: '17:00', punchIn: '09:17', leaveUsed: { casual: 6, annual: 5, medical: 3 },
     applications: [
@@ -65,7 +65,7 @@ export const EMPLOYEES: Employee[] = [
     ],
   },
   {
-    id: 'EP-1003', name: 'Zahid', designation: 'Maintenance Engineer', department: 'Maintenance', location: 'Hattar Plant',
+    id: 'EP-1003', name: 'Zahid', designation: 'Projects Officer', department: 'Projects', location: 'Hattar Plant',
     email: 'zahid@ecopack.example', phone: '+92 300 0000103', age: 36, joined: '2014-01-20', basicSalary: 168000,
     offDay: 'Saturday', shiftStart: '09:00', shiftEnd: '17:00', punchIn: null, leaveUsed: { casual: 5, annual: 10, medical: 4 },
     applications: [
@@ -73,7 +73,7 @@ export const EMPLOYEES: Employee[] = [
     ],
   },
   {
-    id: 'EP-1004', name: 'Imran', designation: 'Accounts Officer', department: 'Finance & Accounts', location: 'Islamabad Head Office',
+    id: 'EP-1004', name: 'Imran', designation: 'AM Projects', department: 'Projects', location: 'Islamabad Head Office',
     email: 'imran@ecopack.example', phone: '+92 300 0000104', age: 31, joined: '2018-09-03', basicSalary: 118000,
     offDay: 'Sunday', shiftStart: '09:00', shiftEnd: '17:30', punchIn: '09:22', leaveUsed: { casual: 7, annual: 6, medical: 1 },
     applications: [
@@ -82,7 +82,7 @@ export const EMPLOYEES: Employee[] = [
     ],
   },
   {
-    id: 'EP-1005', name: 'Arsalan Waheed', designation: 'QA Lab Analyst', department: 'Quality Assurance', location: 'Hattar Plant',
+    id: 'EP-1005', name: 'Arsalan Waheed', designation: 'AGM Projects', department: 'Projects', location: 'Hattar Plant',
     email: 'arsalan.waheed@ecopack.example', phone: '+92 300 0000105', age: 29, joined: '2019-06-10', basicSalary: 96000,
     offDay: 'Sunday', shiftStart: '09:00', shiftEnd: '17:30', punchIn: '08:54', leaveUsed: { casual: 2, annual: 7, medical: 2 },
     applications: [
