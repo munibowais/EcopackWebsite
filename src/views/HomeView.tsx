@@ -463,23 +463,24 @@ export function HomeView({ lang }: { lang: Lang }) {
       {/* ---------- Customer inquiries & investor grievance ---------- */}
       <section id="inquiries" aria-labelledby="inquiries-title" className="relative isolate overflow-hidden bg-brand-600 py-16 md:py-24">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-          {/* Two businessmen shaking hands over a contract (customers and vendors). On wide screens it fills the half beside the form so it stays visible;
-              on phones it sits faintly behind everything. */}
-          <div className="absolute inset-0 overflow-hidden lg:end-1/2">
-            <Image src={inquiriesBg} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="careers-drift object-cover object-[45%_center]" />
-            <div className="absolute inset-0 bg-brand-700/85 lg:bg-brand-800/45" />
-            <div className="absolute inset-0 hidden bg-gradient-to-r from-transparent from-80% to-brand-600 lg:block rtl:bg-gradient-to-l" />
-            <div className="absolute inset-x-0 bottom-0 hidden h-1/2 bg-gradient-to-t from-brand-900/70 to-transparent lg:block" />
-          </div>
-          <div className="csr-blob absolute -end-32 -top-32 size-[28rem] rounded-full bg-lime-400/15 blur-3xl" />
+          <div className="absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.07)_1px,transparent_1px)] [background-size:22px_22px]" />
+          <div className="csr-blob absolute -start-32 -top-32 size-[28rem] rounded-full bg-lime-400/15 blur-3xl" />
           <div className="csr-blob csr-blob-2 absolute -bottom-40 -end-32 size-[30rem] rounded-full bg-white/10 blur-3xl" />
         </div>
         <div className="container-page grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          <div className="reveal mx-auto max-w-3xl text-center lg:mx-0 lg:self-end lg:pe-8 lg:text-start">
-            <h2 id="inquiries-title" className="text-h2 uppercase text-white [text-shadow:0_2px_16px_rgb(0_0_0/0.35)]">
+          <div className="reveal mx-auto w-full max-w-3xl text-center lg:mx-0 lg:text-start">
+            <h2 id="inquiries-title" className="text-h2 uppercase text-white">
               {FORMS_COPY.inquiryTitle[lang]}
             </h2>
-            <p className="mt-3 text-lg text-white/90 [text-shadow:0_1px_10px_rgb(0_0_0/0.4)]">{FORMS_COPY.inquiryIntro[lang]}</p>
+            <p className="mt-3 text-lg text-white/90">{FORMS_COPY.inquiryIntro[lang]}</p>
+            {/* Two South Asian businessmen at a meeting table (customers and vendors), framed so both stay in view at every width. */}
+            <div aria-hidden="true" className="relative mt-8 md:mt-10">
+              <div className="absolute -inset-3 rotate-2 rounded-[2.25rem] border-2 border-lime-300/40" />
+              <div className="relative aspect-[3/2] overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-40px_rgb(0_0_0/0.6)] ring-1 ring-white/20">
+                <Image src={inquiriesBg} alt="" fill sizes="(min-width: 1024px) 40vw, 90vw" className="careers-drift object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-brand-900/45 via-transparent to-transparent" />
+              </div>
+            </div>
           </div>
           <div className="reveal mx-auto w-full max-w-3xl rounded-[2rem] bg-white p-6 shadow-[0_40px_80px_-40px_rgb(0_0_0/0.5)] md:p-10">
             <InquiryForm lang={lang} />
