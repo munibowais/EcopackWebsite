@@ -102,7 +102,6 @@ function FamilyLineup({ lang }: { lang: Lang }) {
   return (
     <InViewGroup className="lp">
       <figure className="lp-up relative isolate overflow-hidden rounded-3xl bg-gradient-to-br from-brand-500 via-brand-600 to-brand-800 p-6 md:p-8">
-        <Bubbles count={10} tone="bg-white/20" />
         <div aria-hidden="true" className="csr-blob absolute -start-20 -top-24 -z-10 size-72 rounded-full bg-lime-300/25 blur-3xl" />
         <div aria-hidden="true" className="csr-blob csr-blob-2 absolute -bottom-24 -end-10 -z-10 size-64 rounded-full bg-brand-300/30 blur-3xl" />
         <svg
@@ -134,25 +133,6 @@ function FamilyLineup({ lang }: { lang: Lang }) {
 }
 
 /* ---------- Building blocks ---------- */
-
-/** Soft bubbles rising through a panel, like in a freshly filled bottle. */
-function Bubbles({ count = 12, tone = 'bg-white/25' }: { count?: number; tone?: string }) {
-  return (
-    <span aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-      {Array.from({ length: count }, (_, i) => {
-        const size = 6 + ((i * 7) % 5) * 4;
-        return (
-          <span
-            key={i}
-            className={`lp-float absolute bottom-0 rounded-full ${tone}`}
-            style={{ left: `${(i * 37) % 100}%`, width: size, height: size, '--d': `${(i * 0.9) % 7}s`, '--t': `${7 + (i % 4) * 1.5}s` } as React.CSSProperties}
-          />
-        );
-      })}
-    </span>
-  );
-}
-
 /** A sentence that appears word by word. */
 function Words({ text, start = 0, step = 0.025 }: { text: string; start?: number; step?: number }) {
   const words = text.split(' ');
@@ -275,7 +255,6 @@ function Gallery({ lang }: { lang: Lang }) {
         {/* Green panel; the videos fill their cards edge to edge. The 9:8 column split makes the upright clip
             about as tall as the two landscape clips stacked beside it. */}
         <div className="relative isolate mt-7 overflow-hidden rounded-3xl bg-gradient-to-br from-brand-500 via-brand-600 to-brand-800 p-3 shadow-xl shadow-brand-900/20 sm:p-4">
-          <Bubbles count={12} tone="bg-white/20" />
           <div aria-hidden="true" className="csr-blob absolute -end-20 -top-20 -z-10 size-72 rounded-full bg-lime-300/25 blur-3xl" />
           <ul className="grid gap-3 sm:grid-cols-[9fr_8fr] sm:gap-4">
             {LP_MEDIA.map((m, i) => {
@@ -356,7 +335,6 @@ export function LargePackView({ lang }: { lang: Lang }) {
           <Image src={large} alt="" fill sizes="(min-width: 1024px) 50rem, 100vw" className="ken-burns -z-10 object-cover opacity-20 mix-blend-luminosity" />
           <div aria-hidden="true" className="csr-blob absolute -end-24 -top-24 -z-10 size-72 rounded-full bg-lime-300/25 blur-3xl" />
           <span aria-hidden="true" className="csr-sheen pointer-events-none absolute inset-y-0 -start-1/4 -z-10 w-1/5 bg-gradient-to-r from-transparent via-white/15 to-transparent" />
-          <Bubbles count={14} />
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="lp-up text-xs font-bold uppercase tracking-[0.2em] text-lime-200" style={d(0.2)}>
@@ -465,7 +443,6 @@ export function LargePackView({ lang }: { lang: Lang }) {
       {/* Closing */}
       <InViewGroup className="lp mt-14">
         <aside className="lp-zoom relative isolate overflow-hidden rounded-3xl bg-gradient-to-br from-lime-100 via-brand-50 to-white p-7 ring-1 ring-brand-100 md:p-10">
-          <Bubbles count={12} tone="bg-brand-400/20" />
           <div aria-hidden="true" className="csr-blob absolute -end-16 -top-16 -z-10 size-64 rounded-full bg-lime-300/50 blur-3xl" />
           <div aria-hidden="true" className="csr-blob csr-blob-2 absolute -bottom-20 -start-10 -z-10 size-56 rounded-full bg-brand-200/50 blur-3xl" />
           <span className="lp-pop inline-block" style={d(0.3)}>
