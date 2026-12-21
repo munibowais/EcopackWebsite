@@ -397,11 +397,11 @@ export function HomeView({ lang }: { lang: Lang }) {
       {/* ---------- Careers ---------- */}
       <section id="careers" aria-labelledby="careers-title" className="py-16 md:py-24">
         <div className="container-page">
-          <InViewGroup className="careers relative isolate overflow-hidden rounded-[2.5rem] bg-navy-900 text-white shadow-[0_40px_80px_-40px_rgb(10_28_20/0.6)]">
+          <InViewGroup className="careers relative isolate overflow-hidden rounded-[2.5rem] bg-[#0c3a22] text-white shadow-[0_40px_80px_-40px_rgb(10_28_20/0.6)]">
             {/* Background: the original photo, faint and slowly drifting, under a dark green wash. */}
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
               <Image src={careersBg} alt="" fill sizes="(min-width: 1280px) 1200px, 100vw" className="careers-drift object-cover opacity-30 mix-blend-luminosity" />
-              <div className="absolute inset-0 bg-gradient-to-r from-navy-900 via-navy-900/85 to-brand-800/70 rtl:bg-gradient-to-l" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#0c3a22] via-[#0c3a22]/80 to-brand-700/60 rtl:bg-gradient-to-l" />
               <div className="csr-blob absolute -end-24 -top-24 size-80 rounded-full bg-lime-400/20 blur-3xl" />
               <div className="csr-blob csr-blob-2 absolute -bottom-32 start-1/3 size-80 rounded-full bg-brand-500/30 blur-3xl" />
             </div>
