@@ -17,9 +17,9 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   return (
     <main className="grid min-h-dvh lg:grid-cols-[1.05fr_1fr]">
       {/* Brand panel */}
-      <section className="relative isolate hidden overflow-hidden bg-navy-900 p-12 text-white lg:flex lg:flex-col lg:justify-between">
+      <section className="csr-bg relative isolate hidden overflow-hidden p-12 text-white lg:flex lg:flex-col lg:justify-between">
         <div aria-hidden="true" className="csr-blob absolute -end-32 -top-32 -z-10 size-[30rem] rounded-full bg-lime-400/15 blur-3xl" />
-        <div aria-hidden="true" className="csr-blob csr-blob-2 absolute -bottom-40 -start-20 -z-10 size-[28rem] rounded-full bg-brand-500/25 blur-3xl" />
+        <div aria-hidden="true" className="csr-blob csr-blob-2 absolute -bottom-40 -start-20 -z-10 size-[28rem] rounded-full bg-brand-400/25 blur-3xl" />
         <span aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
           {Array.from({ length: 16 }, (_, i) => (
             <span
