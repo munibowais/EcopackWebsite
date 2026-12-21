@@ -14,7 +14,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
   return (
     <HeaderShell>
       {/* Top bar */}
-      <div className="bg-navy-900 text-sm text-white/80">
+      <div className="bg-brand-500 text-sm text-white/90">
         <div className="container-page flex h-11 items-center justify-between gap-4">
           <p className="hidden items-center gap-2 md:flex">
             <span className="relative flex size-2" aria-hidden="true">
