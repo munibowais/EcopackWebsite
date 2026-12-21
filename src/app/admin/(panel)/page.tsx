@@ -54,6 +54,12 @@ export default async function DashboardPage() {
             </Link>
           }
         >
+          <div aria-hidden="true" className="-mx-2 flex items-center gap-3 border-b border-line px-2 pb-2 text-xs font-semibold uppercase tracking-wider text-muted">
+            <span className="flex-1">Employee</span>
+            <span className="hidden w-28 sm:block">Shift</span>
+            <span className="w-16 text-end">Punch-in</span>
+            <span className="w-24 text-end">Status</span>
+          </div>
           <ul className="ad-stagger divide-y divide-line">
             {today.map(({ e, status }) => (
               <li key={e.id} className="group -mx-2 flex items-center gap-3 rounded-xl px-2 py-3 transition hover:bg-brand-50/60">
