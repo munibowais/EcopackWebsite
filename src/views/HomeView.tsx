@@ -196,7 +196,13 @@ export function HomeView({ lang }: { lang: Lang }) {
       </section>
 
       {/* ---------- Key customers and vendors ---------- */}
-      <section id="clients" aria-labelledby="clients-title" className="section-y">
+      <section id="clients" aria-labelledby="clients-title" className="section-y relative isolate overflow-hidden border-y border-brand-100 bg-gradient-to-b from-brand-50 via-[#f1f9f4] to-brand-50">
+        {/* Pale mint with a faint dot texture, so the white logo cards stand out and the section reads apart from Our Team. */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgb(0_136_58/0.09)_1px,transparent_0)] bg-[length:22px_22px]" />
+          <div className="csr-blob absolute -start-32 -top-32 size-96 rounded-full bg-lime-200/40 blur-3xl" />
+          <div className="csr-blob csr-blob-2 absolute -bottom-32 -end-32 size-96 rounded-full bg-brand-200/40 blur-3xl" />
+        </div>
         <div className="container-page">
           <SectionHeading id="clients-title" title={CLIENTS.title[lang]} eyebrow={NAV_LABELS.partners[lang]} icon="handshake" align="center" />
         </div>
