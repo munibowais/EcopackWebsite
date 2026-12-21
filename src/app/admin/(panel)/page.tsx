@@ -56,8 +56,8 @@ export default async function DashboardPage() {
         >
           <div aria-hidden="true" className="-mx-2 flex items-center gap-3 border-b border-line px-2 pb-2 text-xs font-semibold uppercase tracking-wider text-muted">
             <span className="flex-1">Employee</span>
-            <span className="hidden w-28 sm:block">Shift</span>
-            <span className="w-16 text-end">Punch-in</span>
+            <span className="hidden w-20 text-center sm:block">Shift</span>
+            <span className="w-20 text-center">Punch-in</span>
             <span className="w-24 text-end">Status</span>
           </div>
           <ul className="ad-stagger divide-y divide-line">
@@ -70,10 +70,10 @@ export default async function DashboardPage() {
                   </Link>
                   <p className="truncate text-sm text-muted">{e.department}</p>
                 </div>
-                <p className="hidden w-28 text-sm text-muted sm:block">
-                  Shift <span className="text-ink">{e.shiftStart}</span>
+                <p className="hidden w-20 text-center text-sm tabular-nums text-muted sm:block">
+                  {e.shiftStart}
                 </p>
-                <p className="w-16 text-end font-display font-semibold text-ink tabular-nums">{status === 'present' || status === 'late' ? e.punchIn : '—'}</p>
+                <p className="w-20 text-center font-display font-semibold text-ink tabular-nums">{status === 'present' || status === 'late' ? e.punchIn : '—'}</p>
                 <div className="w-24 text-end">
                   <DayBadge status={status} />
                 </div>
