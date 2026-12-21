@@ -312,7 +312,6 @@ export function HomeView({ lang }: { lang: Lang }) {
             <div className="beam reveal relative isolate overflow-hidden rounded-3xl bg-brand-600 p-8 text-white md:p-10">
               <div aria-hidden="true" className="csr-blob absolute -end-16 -top-16 -z-10 size-56 rounded-full bg-white/10" />
               <div aria-hidden="true" className="csr-blob csr-blob-2 absolute -bottom-20 -start-10 -z-10 size-48 rounded-full bg-lime-400/20" />
-              <Bubbles count={10} tone="bg-white/20" />
               <h3 className="flex items-center gap-3 text-2xl font-bold text-white">
                 <Icon name="factory" className="office-float size-7 text-lime-300" />
                 {REGISTERED_OFFICE.title[lang]}
