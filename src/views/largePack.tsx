@@ -237,7 +237,7 @@ function Gallery({ lang }: { lang: Lang }) {
             return (
               <li key={i} className={`lp-zoom flex overflow-hidden rounded-3xl bg-navy-900 ring-1 ring-line ${m.portrait ? 'sm:row-span-2' : ''}`} style={d(i * 0.15)}>
                 <figure className="flex w-full flex-col">
-                  <div className="grid flex-1 place-items-center bg-black">
+                  <div className="grid flex-1 place-items-center bg-gradient-to-b from-navy-800 to-navy-900 p-3 pb-0 [&>*]:overflow-hidden [&>*]:rounded-2xl [&>*]:ring-1 [&>*]:ring-white/10">
                     {m.kind === 'video' ? (
                       <SilentVideo
                         src={m.src}
