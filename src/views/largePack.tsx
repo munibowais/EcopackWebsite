@@ -254,12 +254,11 @@ function Gallery({ lang }: { lang: Lang }) {
       <InViewGroup className="lp mt-7">
         <div className="lp-zoom">
           <VideoShowcase
-            clips={LP_MEDIA.map((m) => ({ src: m.src, poster: m.poster, title: m.title[lang], caption: m.caption[lang] }))}
+            clips={LP_MEDIA.map((m) => ({ src: m.src, poster: m.poster, caption: m.caption[lang] }))}
             labels={{
               play: t(lang, 'Play video', 'ویڈیو چلائیں'),
               pause: t(lang, 'Pause video', 'ویڈیو روکیں'),
               full: t(lang, 'Watch full screen', 'پوری اسکرین پر دیکھیں'),
-              step: t(lang, 'Step', 'مرحلہ'),
             }}
           />
         </div>

@@ -137,34 +137,17 @@ export const LP_CLOSING: { title: L; body: L } = {
  */
 const VIDEOS = '/brand/media/large-pack';
 
-export type LpMedia = { src: string; poster: string; title: L; caption: L };
+export type LpMedia = { src: string; poster: string; caption: L };
 
 export const LP_MEDIA: LpMedia[] = [
   {
-    src: `${VIDEOS}/1.mp4`,
-    poster: `${VIDEOS}/1-poster.jpg`,
-    title: { en: 'Heated and blown', ur: 'گرم کر کے بلو' },
-    caption: {
-      en: 'Inside the blow moulder: preforms ride the feed rail, glow in the heating oven and are blown into shape.',
-      ur: 'بلو مولڈر کے اندر: پریفارمز ریل پر آگے بڑھتے ہیں، ہیٹنگ اوون میں دہکتے ہیں اور بوتل کی شکل میں ڈھلتے ہیں۔',
-    },
-  },
-  {
     src: `${VIDEOS}/2.mp4`,
     poster: `${VIDEOS}/2-poster.jpg`,
-    title: { en: 'Onto the conveyor', ur: 'کنویئر پر' },
-    caption: {
-      en: 'Large preforms go in, and big water bottles roll out on the conveyor.',
-      ur: 'بڑے پریفارمز مشین میں جاتے ہیں اور پانی کی بڑی بوتلیں کنویئر پر باہر آتی ہیں۔',
-    },
+    caption: { en: '12-L bottle production', ur: '12 لیٹر بوتل کی تیاری' },
   },
   {
     src: `${VIDEOS}/3.mp4`,
     poster: `${VIDEOS}/3-poster.jpg`,
-    title: { en: 'Ready to fill', ur: 'بھرنے کے لیے تیار' },
-    caption: {
-      en: 'Fresh, crystal-clear large bottles leaving the blow moulder.',
-      ur: 'بلو مولڈر سے نکلتی ہوئی تازہ اور بالکل شفاف بڑی بوتلیں۔',
-    },
+    caption: { en: '6-L bottle production', ur: '6 لیٹر بوتل کی تیاری' },
   },
 ];
