@@ -272,43 +272,49 @@ function Gallery({ lang }: { lang: Lang }) {
         {t(lang, 'See it being made', 'تیاری کے مناظر')}
       </SectionTitle>
       <InViewGroup className="lp">
-        <ul className="mt-7 grid gap-5 sm:grid-cols-[4fr_3fr]">
-          {LP_MEDIA.map((m, i) => {
-            // A portrait clip sits beside two landscape ones. Its height is capped to about three quarters of
-            // the window, so the whole picture is always on screen.
-            const frame = m.portrait ? 'aspect-[3/4] w-full max-w-[calc(76svh*0.75)]' : 'aspect-[4/3] w-full';
-            return (
-              <li key={i} className={`lp-zoom flex ${m.portrait ? 'sm:row-span-2' : ''}`} style={d(i * 0.15)}>
-                <Tilt max={4} className="flex w-full overflow-hidden rounded-3xl bg-white shadow-[0_18px_40px_-28px_rgb(6_61_31/0.45)] ring-1 ring-line">
-                  <figure className="flex w-full flex-col">
-                    <div className="grid flex-1 place-items-center bg-gradient-to-br from-brand-50 via-white to-lime-50 p-3 pb-0 [&>*]:overflow-hidden [&>*]:rounded-2xl [&>*]:shadow-lg [&>*]:shadow-brand-900/15 [&>*]:ring-1 [&>*]:ring-brand-100">
-                      {m.kind === 'video' ? (
-                        <SilentVideo
-                          src={m.src}
-                          poster={m.poster}
-                          className={frame}
-                          labels={{
-                            play: t(lang, 'Play video', 'ویڈیو چلائیں'),
-                            pause: t(lang, 'Pause video', 'ویڈیو روکیں'),
-                            full: t(lang, 'Watch full screen', 'پوری اسکرین پر دیکھیں'),
-                          }}
-                        />
-                      ) : (
-                        <Image src={m.src} alt={m.alt[lang]} sizes="(min-width: 1024px) 26rem, (min-width: 640px) 45vw, 90vw" className={`${frame} object-cover`} />
-                      )}
-                    </div>
-                    {m.caption ? (
-                      <figcaption className="flex items-start gap-2.5 px-5 py-4 text-sm leading-relaxed text-body">
-                        <Icon name={m.kind === 'video' ? 'play' : 'zoom'} className="mt-0.5 size-4 shrink-0 text-brand-600" />
-                        {m.caption[lang]}
-                      </figcaption>
-                    ) : null}
-                  </figure>
-                </Tilt>
-              </li>
-            );
-          })}
-        </ul>
+        {/* Green panel; the videos fill their cards edge to edge. The 9:8 column split makes the upright clip
+            about as tall as the two landscape clips stacked beside it. */}
+        <div className="relative isolate mt-7 overflow-hidden rounded-3xl bg-gradient-to-br from-brand-500 via-brand-600 to-brand-800 p-3 shadow-xl shadow-brand-900/20 sm:p-4">
+          <Bubbles count={12} tone="bg-white/20" />
+          <div aria-hidden="true" className="csr-blob absolute -end-20 -top-20 -z-10 size-72 rounded-full bg-lime-300/25 blur-3xl" />
+          <ul className="grid gap-3 sm:grid-cols-[9fr_8fr] sm:gap-4">
+            {LP_MEDIA.map((m, i) => {
+              const frame = m.portrait ? 'aspect-[3/4] sm:aspect-auto sm:h-full' : 'aspect-[4/3]';
+              const caption = m.caption?.[lang];
+              return (
+                <li
+                  key={i}
+                  className={`lp-wipe overflow-hidden rounded-2xl bg-brand-900 shadow-xl shadow-brand-900/30 ring-1 ring-white/25 transition duration-500 hover:-translate-y-1 hover:shadow-2xl hover:shadow-brand-900/40 hover:ring-lime-300/70 ${m.portrait ? 'sm:row-span-2' : ''}`}
+                  style={d(0.1 + i * 0.25)}
+                >
+                  {m.kind === 'video' ? (
+                    <SilentVideo
+                      src={m.src}
+                      poster={m.poster}
+                      caption={caption}
+                      fit="cover"
+                      className={`${frame} w-full`}
+                      labels={{
+                        play: t(lang, 'Play video', 'ویڈیو چلائیں'),
+                        pause: t(lang, 'Pause video', 'ویڈیو روکیں'),
+                        full: t(lang, 'Watch full screen', 'پوری اسکرین پر دیکھیں'),
+                      }}
+                    />
+                  ) : (
+                    <figure className={`relative ${frame} w-full`}>
+                      <Image src={m.src} alt={m.alt[lang]} fill sizes="(min-width: 1024px) 26rem, (min-width: 640px) 45vw, 90vw" className="lp-video object-cover" />
+                      {caption ? (
+                        <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-900/90 via-brand-900/45 to-transparent px-5 pb-4 pt-16 text-sm font-medium text-white">
+                          {caption}
+                        </figcaption>
+                      ) : null}
+                    </figure>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </InViewGroup>
     </section>
   );
