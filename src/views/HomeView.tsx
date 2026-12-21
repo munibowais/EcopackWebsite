@@ -88,9 +88,11 @@ export function HomeView({ lang }: { lang: Lang }) {
       />
 
       {/* ---------- About us: text beside the original photo, then the key figures ---------- */}
-      <section id="about-us" aria-labelledby="about-title" className="relative isolate overflow-hidden bg-navy-900 text-white">
+      <section id="about-us" aria-labelledby="about-title" className="csr-bg relative isolate overflow-hidden text-white">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-          <div className="csr-blob absolute -start-40 top-1/4 size-[30rem] rounded-full bg-brand-500/20 blur-3xl" />
+          <div className="csr-blob absolute -start-40 top-1/4 size-[30rem] rounded-full bg-brand-400/25 blur-3xl" />
+          <div className="csr-blob csr-blob-2 absolute -end-40 -top-40 size-[32rem] rounded-full bg-lime-400/15 blur-3xl" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgb(255_255_255/0.07)_1px,transparent_0)] bg-[length:24px_24px]" />
           <Bubbles inside />
         </div>
         <div className="container-page section-y">
@@ -343,7 +345,7 @@ export function HomeView({ lang }: { lang: Lang }) {
         </div>
 
         {/* Offices band */}
-        <div className="relative isolate mt-12 overflow-hidden bg-navy-900 py-14 text-white md:py-16">
+        <div className="csr-bg relative isolate mt-12 overflow-hidden py-14 text-white md:py-16">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
             <div className="csr-blob absolute -start-24 -top-32 size-[26rem] rounded-full bg-brand-500/25 blur-3xl" />
             <div className="csr-blob csr-blob-2 absolute -bottom-32 -end-24 size-[24rem] rounded-full bg-lime-400/15 blur-3xl" />
