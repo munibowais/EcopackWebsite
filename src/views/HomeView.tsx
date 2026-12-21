@@ -405,7 +405,6 @@ export function HomeView({ lang }: { lang: Lang }) {
               <div className="absolute inset-0 bg-gradient-to-r from-navy-900 via-navy-900/85 to-brand-800/70 rtl:bg-gradient-to-l" />
               <div className="csr-blob absolute -end-24 -top-24 size-80 rounded-full bg-lime-400/20 blur-3xl" />
               <div className="csr-blob csr-blob-2 absolute -bottom-32 start-1/3 size-80 rounded-full bg-brand-500/30 blur-3xl" />
-              <Bubbles inside />
             </div>
 
             <div className="grid items-center gap-12 px-5 py-10 sm:p-12 lg:grid-cols-[1.25fr_1fr] lg:p-16">
@@ -459,7 +458,6 @@ export function HomeView({ lang }: { lang: Lang }) {
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
           <div className="csr-blob absolute -start-32 -top-32 size-[28rem] rounded-full bg-lime-400/15 blur-3xl" />
           <div className="csr-blob csr-blob-2 absolute -bottom-40 -end-32 size-[30rem] rounded-full bg-white/10 blur-3xl" />
-          <Bubbles inside tone="bg-white/20" />
         </div>
         <div className="container-page">
           <div className="reveal mx-auto max-w-3xl text-center">
@@ -511,7 +509,6 @@ export function HomeView({ lang }: { lang: Lang }) {
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
           <div className="csr-blob absolute -start-32 -top-32 size-[28rem] rounded-full bg-lime-400/15 blur-3xl" />
           <div className="csr-blob csr-blob-2 absolute -bottom-40 -end-32 size-[30rem] rounded-full bg-white/10 blur-3xl" />
-          <Bubbles inside tone="bg-white/20" />
         </div>
         <div className="container-page">
           <div className="reveal mx-auto max-w-3xl text-center">
