@@ -9,14 +9,24 @@ import { redirect } from 'next/navigation';
  *
  * SESSION_SECRET signs the cookie. Set it in production (any long random string, e.g.
  * `openssl rand -base64 32`). Without it a random secret is made when the server starts, which is
- * safe but logs everyone out on every restart or redeploy.
+ * safe but logs everyone out on every restart or redeploy, and does not work if the host runs the
+ * app as several processes.
+ *
+ * The fallback lives on globalThis: a production build can load this file more than once (the login
+ * action and the pages end up in different bundles), and each copy must sign with the same secret,
+ * or a fresh login is rejected on the very next page.
  */
 
 const COOKIE = 'ecopack_admin';
 const MAX_AGE_S = 8 * 60 * 60; // one working day
 export const ADMIN_LOGIN_PATH = '/admin/login';
 
-const SECRET = process.env.SESSION_SECRET?.trim() || randomBytes(32).toString('base64');
+const shared = globalThis as typeof globalThis & { __ecopackSessionSecret?: string; __ecopackSessionWarned?: boolean };
+const SECRET = process.env.SESSION_SECRET?.trim() || (shared.__ecopackSessionSecret ??= randomBytes(32).toString('base64'));
+if (!process.env.SESSION_SECRET?.trim() && process.env.NODE_ENV === 'production' && !shared.__ecopackSessionWarned) {
+  shared.__ecopackSessionWarned = true;
+  console.warn('SESSION_SECRET is not set: staff portal sessions end on every restart. Set it in the hosting panel.');
+}
 
 type Payload = { u: string; exp: number };
 export type AdminSession = { username: string; expiresAt: Date };
