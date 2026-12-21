@@ -97,7 +97,7 @@ export function EmployeeTable({ rows, departments }: { rows: EmployeeRow[]; depa
               <th>{sortBtn('age', 'Age')}</th>
               <th>Off day</th>
               <th>{sortBtn('punchIn', 'Punch-in')}</th>
-              <th>Today</th>
+              <th>Status</th>
               <th title="Days left this year">Leave left (C / A / M)</th>
               <th>{sortBtn('gratuityValue', 'Gratuity')}</th>
               <th>
