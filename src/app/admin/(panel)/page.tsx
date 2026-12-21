@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Avatar, Card, DayBadge, LeaveStatusBadge, LeaveTypeTag, PageHeader } from '@/components/admin/ui';
 import { Icon } from '@/components/Icon';
+import { CountUp } from '@/components/inner/CountUp';
 import { DEPARTMENTS, EMPLOYEES, formatDate, leaveDays, pkNow, todayStatus } from '@/content/admin/employees';
 import { FINANCIAL_REPORTS } from '@/content/investors';
 import { verifySession } from '@/lib/admin/session';
@@ -31,23 +32,31 @@ export default async function DashboardPage() {
         intro={`${now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} · Pakistan time`}
       />
 
-      <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5">
+      <ul className="ad-stagger grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5">
         {stats.map((s) => (
-          <li key={s.label} className="rounded-3xl bg-white p-5 ring-1 ring-line">
-            <span className={`grid size-10 place-items-center rounded-xl ${s.tone}`}>
+          <li key={s.label} className="group rounded-3xl bg-white p-5 ring-1 ring-line transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-900/10 hover:ring-brand-200">
+            <span className={`grid size-10 place-items-center rounded-xl transition duration-300 group-hover:rotate-6 group-hover:scale-110 ${s.tone}`}>
               <Icon name={s.icon} className="size-5" />
             </span>
-            <p className="mt-4 font-display text-3xl font-bold text-ink">{s.value}</p>
+            <CountUp text={String(s.value)} className="mt-4 block font-display text-3xl font-bold text-ink" />
             <p className="mt-0.5 text-sm text-muted">{s.label}</p>
           </li>
         ))}
       </ul>
 
       <div className="mt-6 grid gap-6 xl:grid-cols-[1.4fr_1fr]">
-        <Card title="Today’s attendance" icon="clock" action={<Link href="/admin/employees" className="text-sm font-semibold text-brand-700 hover:underline">All employees</Link>}>
-          <ul className="divide-y divide-line">
+        <Card
+          title="Today’s attendance"
+          icon="clock"
+          action={
+            <Link href="/admin/employees" className="text-sm font-semibold text-brand-700 hover:underline">
+              All employees
+            </Link>
+          }
+        >
+          <ul className="ad-stagger divide-y divide-line">
             {today.map(({ e, status }) => (
-              <li key={e.id} className="flex items-center gap-3 py-3">
+              <li key={e.id} className="group -mx-2 flex items-center gap-3 rounded-xl px-2 py-3 transition hover:bg-brand-50/60">
                 <Avatar name={e.name} />
                 <div className="min-w-0 flex-1">
                   <Link href={`/admin/employees/${e.id}`} className="block truncate font-semibold text-ink hover:text-brand-700">
@@ -68,13 +77,21 @@ export default async function DashboardPage() {
         </Card>
 
         <div className="space-y-6">
-          <Card title="Pending leave requests" icon="calendar" action={<Link href="/admin/leaves" className="text-sm font-semibold text-brand-700 hover:underline">View all</Link>}>
+          <Card
+            title="Pending leave requests"
+            icon="calendar"
+            action={
+              <Link href="/admin/leaves" className="text-sm font-semibold text-brand-700 hover:underline">
+                View all
+              </Link>
+            }
+          >
             {pending.length === 0 ? (
               <p className="text-muted">Nothing waiting for approval.</p>
             ) : (
-              <ul className="space-y-3">
+              <ul className="ad-stagger space-y-3">
                 {pending.map(({ e, a }) => (
-                  <li key={a.id} className="rounded-2xl bg-surface p-4">
+                  <li key={a.id} className="rounded-2xl bg-surface p-4 transition hover:-translate-y-0.5 hover:bg-amber-50/60 hover:shadow-md">
                     <div className="flex items-center justify-between gap-3">
                       <Link href={`/admin/employees/${e.id}`} className="font-semibold text-ink hover:text-brand-700">
                         {e.name}
@@ -96,7 +113,7 @@ export default async function DashboardPage() {
 
           <Card title="Departments" icon="building">
             <ul className="space-y-3">
-              {DEPARTMENTS.map((d) => {
+              {DEPARTMENTS.map((d, i) => {
                 const n = EMPLOYEES.filter((e) => e.department === d).length;
                 return (
                   <li key={d}>
@@ -105,7 +122,10 @@ export default async function DashboardPage() {
                       <span className="text-muted">{n}</span>
                     </div>
                     <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-surface">
-                      <div className="h-full rounded-full bg-gradient-to-r from-brand-500 to-lime-400" style={{ width: `${(n / EMPLOYEES.length) * 100}%` }} />
+                      <div
+                        className="ad-bar h-full rounded-full bg-gradient-to-r from-brand-500 to-lime-400"
+                        style={{ width: `${(n / EMPLOYEES.length) * 100}%`, animationDelay: `${0.3 + i * 0.08}s` }}
+                      />
                     </div>
                   </li>
                 );
@@ -113,9 +133,13 @@ export default async function DashboardPage() {
             </ul>
           </Card>
 
-          <Link href="/admin/reports" className="group flex items-center gap-4 rounded-3xl bg-navy-900 p-5 text-white transition hover:-translate-y-0.5">
-            <span className="grid size-12 place-items-center rounded-2xl bg-lime-400 text-navy-900">
-              <Icon name="upload" className="size-6" />
+          <Link
+            href="/admin/reports"
+            className="group relative flex items-center gap-4 overflow-hidden rounded-3xl bg-navy-900 p-5 text-white transition hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-900/20"
+          >
+            <span aria-hidden="true" className="csr-sheen pointer-events-none absolute inset-y-0 -start-1/4 w-1/5 bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+            <span className="grid size-12 place-items-center rounded-2xl bg-lime-400 text-navy-900 transition group-hover:-translate-y-0.5 group-hover:rotate-6">
+              <Icon name="upload" className="csr-bob size-6" />
             </span>
             <span className="flex-1">
               <span className="block font-display font-bold">Financial reports</span>

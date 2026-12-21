@@ -52,7 +52,7 @@ export function ReportUploadForm({ years, initial, existing }: { years: number[]
       </div>
 
       {/* What will appear on the public page */}
-      <div className="rounded-2xl bg-surface p-5 ring-1 ring-line">
+      <div key={t.en} className="ad-swap rounded-2xl bg-surface p-5 ring-1 ring-line">
         <p className="text-xs font-semibold uppercase tracking-wider text-muted">Will be listed as</p>
         <dl className="mt-3 grid gap-3 sm:grid-cols-[9rem_1fr]">
           <dt className="text-sm text-muted">Period ends</dt>

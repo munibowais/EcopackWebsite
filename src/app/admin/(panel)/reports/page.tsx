@@ -35,7 +35,7 @@ export default async function ReportsAdminPage() {
             <p className="text-sm text-muted">
               reports, FY {FINANCIAL_REPORTS.at(-1)?.year} – FY {newest}
             </p>
-            <ul className="mt-5 space-y-3">
+            <ul className="ad-stagger mt-5 space-y-3">
               {FINANCIAL_REPORTS.slice(0, 4).map((y) => {
                 const have = new Set(y.docs.map((d) => kindOfTitle(d.title.en)));
                 return (

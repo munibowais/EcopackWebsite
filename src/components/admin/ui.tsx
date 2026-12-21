@@ -16,12 +16,12 @@ export function PageHeader({ title, intro, children }: { title: string; intro?: 
 
 export function Card({ title, icon, action, children, className = '' }: { title?: string; icon?: IconName; action?: React.ReactNode; children: React.ReactNode; className?: string }) {
   return (
-    <section className={`min-w-0 rounded-3xl bg-white p-5 shadow-[0_10px_30px_-24px_rgb(10_28_20/0.4)] ring-1 ring-line md:p-6 ${className}`}>
+    <section className={`min-w-0 rounded-3xl bg-white p-5 shadow-[0_10px_30px_-24px_rgb(10_28_20/0.4)] ring-1 ring-line transition duration-300 hover:shadow-[0_22px_44px_-28px_rgb(6_61_31/0.45)] md:p-6 ${className}`}>
       {title ? (
         <div className="mb-4 flex items-center justify-between gap-3">
           <h2 className="flex items-center gap-2.5 font-display text-lg font-bold text-ink">
             {icon ? (
-              <span className="grid size-8 place-items-center rounded-lg bg-brand-50 text-brand-600">
+              <span className="ad-pop grid size-8 place-items-center rounded-lg bg-brand-50 text-brand-600">
                 <Icon name={icon} className="size-4.5" />
               </span>
             ) : null}
@@ -81,7 +81,7 @@ export function Avatar({ name, size = 'md' }: { name: string; size?: 'md' | 'lg'
   const tones = ['bg-brand-500', 'bg-navy-900', 'bg-lime-500', 'bg-brand-700', 'bg-sky-600', 'bg-amber-600'];
   const tone = tones[[...name].reduce((a, c) => a + c.charCodeAt(0), 0) % tones.length];
   return (
-    <span aria-hidden="true" className={`grid shrink-0 place-items-center rounded-full font-display font-bold text-white ${tone} ${size === 'lg' ? 'size-20 text-2xl' : 'size-10 text-sm'}`}>
+    <span aria-hidden="true" className={`grid shrink-0 place-items-center rounded-full font-display font-bold text-white ring-2 ring-white transition duration-300 group-hover:scale-110 ${tone} ${size === 'lg' ? 'size-20 text-2xl' : 'size-10 text-sm'}`}>
       {initials}
     </span>
   );

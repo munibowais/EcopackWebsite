@@ -118,7 +118,7 @@ export default async function EmployeeProfilePage({ params }: Props) {
                   </span>
                 </div>
                 <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-surface">
-                  <div className={`h-full rounded-full ${leaveBarTone[b.type]}`} style={{ width: `${(b.used / b.total) * 100}%` }} />
+                  <div className={`ad-bar h-full rounded-full ${leaveBarTone[b.type]}`} style={{ width: `${(b.used / b.total) * 100}%` }} />
                 </div>
                 <p className="mt-1 text-xs text-muted">{b.used} used</p>
               </li>
@@ -143,7 +143,7 @@ export default async function EmployeeProfilePage({ params }: Props) {
         </Card>
 
         <Card title="Last 10 days" icon="chart">
-          <ul className="divide-y divide-line text-sm">
+          <ul className="ad-stagger divide-y divide-line text-sm">
             {history.map((d) => (
               <li key={d.date} className="flex items-center justify-between gap-3 py-2">
                 <span className="w-24 text-muted">
@@ -174,7 +174,7 @@ export default async function EmployeeProfilePage({ params }: Props) {
                   <th>Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-line">
+              <tbody className="ad-stagger divide-y divide-line">
                 {apps.map((a) => (
                   <tr key={a.id} className="[&>td]:px-5 [&>td]:py-3 md:[&>td]:px-6">
                     <td className="text-muted">{a.id}</td>

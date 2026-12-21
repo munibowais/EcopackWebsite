@@ -25,7 +25,7 @@ export function AdminNav({ variant }: { variant: 'side' | 'tabs' }) {
               <Link
                 href={n.href}
                 aria-current={isActive(path, n.href) ? 'page' : undefined}
-                className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-body ring-1 ring-line aria-[current=page]:bg-navy-900 aria-[current=page]:text-lime-300 aria-[current=page]:ring-navy-900"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-body ring-1 ring-line transition duration-300 active:scale-95 aria-[current=page]:bg-navy-900 aria-[current=page]:text-lime-300 aria-[current=page]:ring-navy-900"
               >
                 <Icon name={n.icon} className="size-4" />
                 {n.label}
@@ -38,15 +38,15 @@ export function AdminNav({ variant }: { variant: 'side' | 'tabs' }) {
   }
   return (
     <nav aria-label="Portal sections">
-      <ul className="space-y-1">
+      <ul className="ad-stagger space-y-1">
         {ADMIN_NAV.map((n) => (
           <li key={n.href}>
             <Link
               href={n.href}
               aria-current={isActive(path, n.href) ? 'page' : undefined}
-              className="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-white/70 transition hover:bg-white/[0.06] hover:text-white aria-[current=page]:bg-lime-400 aria-[current=page]:text-navy-900"
+              className="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-white/70 transition duration-300 hover:translate-x-1 hover:bg-white/[0.08] hover:text-white aria-[current=page]:translate-x-0 aria-[current=page]:bg-lime-400 aria-[current=page]:text-navy-900 aria-[current=page]:shadow-lg aria-[current=page]:shadow-lime-400/20"
             >
-              <Icon name={n.icon} className="size-5" />
+              <Icon name={n.icon} className="size-5 transition duration-300 group-hover:scale-110" />
               <span className="flex-1">{n.label}</span>
               {n.badge ? (
                 <span className="rounded-full bg-white/10 px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider text-lime-300 group-aria-[current=page]:bg-navy-900/10 group-aria-[current=page]:text-navy-900">

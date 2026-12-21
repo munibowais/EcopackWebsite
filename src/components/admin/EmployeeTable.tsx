@@ -105,9 +105,9 @@ export function EmployeeTable({ rows, departments }: { rows: EmployeeRow[]; depa
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-line">
+          <tbody className="ad-stagger divide-y divide-line">
             {shown.map((r) => (
-              <tr key={r.id} className="transition hover:bg-brand-50/40 [&>td]:px-4 [&>td]:py-3">
+              <tr key={r.id} className="group transition hover:bg-brand-50/60 [&>td]:px-4 [&>td]:py-3">
                 <td>
                   <div className="flex items-center gap-3">
                     <Avatar name={r.name} />

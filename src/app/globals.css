@@ -140,7 +140,60 @@
 .lp[data-armed] .lp-cap { animation: lp-cap .6s cubic-bezier(.34, 1.4, .64, 1) var(--d, 0s) both; }
 .lp[data-armed]:not([data-inview]) :is(.lp-up, .lp-zoom, .lp-pop, .lp-bar, .lp-slide-s, .lp-slide-e, .lp-line, .lp-bottle, .lp-fill, .lp-cap) { animation-play-state: paused; }
 .lp-bob { animation: csr-bob 3.4s ease-in-out var(--d, 0s) infinite; }
+.lp[data-armed] .lp-word { animation: lp-word .7s cubic-bezier(.22, 1, .36, 1) var(--d, 0s) both; }
+.lp[data-armed]:not([data-inview]) .lp-word { animation-play-state: paused; }
+@keyframes lp-word { from { opacity: 0; transform: translateY(.6em); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes lp-float { 0% { opacity: 0; translate: 0 20px; } 15% { opacity: 1; } 85% { opacity: .8; } 100% { opacity: 0; translate: 14px -420px; } }
+.lp-float { opacity: 0; animation: lp-float var(--t, 8s) ease-in var(--d, 0s) infinite; }
+.lp-shimmer { background: linear-gradient(110deg, #fff 35%, var(--color-lime-300) 50%, #fff 65%) 0 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lp[data-armed] .lp-shimmer { animation: csr-pop .9s cubic-bezier(.34, 1.4, .64, 1) var(--d, 0s) both, lp-shimmer 4s linear 1.5s infinite; }
+@keyframes lp-shimmer { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+/* 3D tilt cards (components/inner/Motion.tsx). */
+.tilt { position: relative; transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .45s cubic-bezier(.22, 1, .36, 1); transform-style: preserve-3d; }
+.tilt[data-tilt] { transition-duration: .12s; }
+.tilt-glare { pointer-events: none; position: absolute; inset: 0; border-radius: inherit; opacity: 0; transition: opacity .3s; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / .55), transparent 55%); mix-blend-mode: soft-light; }
+.tilt[data-tilt] .tilt-glare { opacity: 1; }
 .lp-bubble { opacity: 0; animation: lp-bubble 3.6s ease-in var(--d, 0s) infinite; }
+
+/* ---------- Staff portal (/admin) ----------
+ * Pages animate in on every navigation ((panel)/template.tsx); lists and table rows follow one after another. */
+@keyframes ad-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes ad-pop { 0% { opacity: 0; transform: scale(.6); } 70% { opacity: 1; transform: scale(1.08); } 100% { opacity: 1; transform: none; } }
+@keyframes ad-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes ad-shake { 0%, 100% { translate: 0 0; } 15%, 55% { translate: -8px 0; } 35%, 75% { translate: 8px 0; } 90% { translate: -3px 0; } }
+@keyframes ad-skel { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+.ad-page > * { animation: ad-up .55s cubic-bezier(.22, 1, .36, 1) both; }
+.ad-page > :nth-child(2) { animation-delay: 0.1s; }
+.ad-page > :nth-child(3) { animation-delay: 0.2s; }
+.ad-page > :nth-child(4) { animation-delay: 0.3s; }
+.ad-page > :nth-child(5) { animation-delay: 0.4s; }
+.ad-page > :nth-child(6) { animation-delay: 0.5s; }
+.ad-stagger > * { animation: ad-up .5s cubic-bezier(.22, 1, .36, 1) .05s both; }
+.ad-stagger > :nth-child(2) { animation-delay: 0.11s; }
+.ad-stagger > :nth-child(3) { animation-delay: 0.17s; }
+.ad-stagger > :nth-child(4) { animation-delay: 0.23s; }
+.ad-stagger > :nth-child(5) { animation-delay: 0.29s; }
+.ad-stagger > :nth-child(6) { animation-delay: 0.35s; }
+.ad-stagger > :nth-child(7) { animation-delay: 0.41s; }
+.ad-stagger > :nth-child(8) { animation-delay: 0.47s; }
+.ad-stagger > :nth-child(9) { animation-delay: 0.53s; }
+.ad-stagger > :nth-child(10) { animation-delay: 0.59s; }
+.ad-stagger > :nth-child(11) { animation-delay: 0.65s; }
+.ad-stagger > :nth-child(12) { animation-delay: 0.71s; }
+.ad-stagger > :nth-child(13) { animation-delay: 0.77s; }
+.ad-stagger > :nth-child(14) { animation-delay: 0.83s; }
+.ad-stagger > :nth-child(15) { animation-delay: 0.89s; }
+.ad-stagger > :nth-child(16) { animation-delay: 0.95s; }
+.ad-stagger > :nth-child(17) { animation-delay: 1.01s; }
+.ad-stagger > :nth-child(18) { animation-delay: 1.07s; }
+.ad-stagger > :nth-child(19) { animation-delay: 1.13s; }
+.ad-stagger > :nth-child(20) { animation-delay: 1.19s; }
+.ad-stagger > :nth-child(n + 21) { animation-delay: 1.2s; }
+.ad-pop { animation: ad-pop .6s cubic-bezier(.34, 1.4, .64, 1) .25s both; }
+.ad-bar { transform-origin: left; animation: ad-bar 1s cubic-bezier(.22, 1, .36, 1) .35s both; }
+.ad-shake { animation: ad-shake .45s ease-in-out; }
+.ad-swap { animation: ad-up .35s cubic-bezier(.22, 1, .36, 1) both; }
+.ad-skel { background: linear-gradient(90deg, var(--color-surface) 25%, #fff 50%, var(--color-surface) 75%) 0 0 / 200% 100%; animation: ad-skel 1.4s linear infinite; }
 
 /* Gentle decorative float for hero illustrations. */
 @keyframes float-y {
@@ -636,7 +689,10 @@ html[data-intro] .logo-target { animation: intro-hold 5s; }
     transition-duration: 0.01ms !important;
   }
   .reveal, .reveal-stagger > *, .reveal-zoom, .parallax-bg, .draw-y { animation: none; opacity: 1; transform: none; }
-  .lp-bob, .lp-bubble { animation: none; }
+  .lp-bob, .lp-bubble, .lp-float, .lp-shimmer, .ad-page > *, .ad-stagger > *, .ad-pop, .ad-bar, .ad-shake, .ad-swap, .ad-skel { animation: none; }
+  .lp-float { display: none; }
+  .lp-shimmer { color: #fff; background: none; }
+  .tilt { transform: none !important; }
   .marquee-track, .ring-spin, .badge-item, .prod-drift, .hero-in, .hero-caption, .hero-zoom, .hero-zoom-slow, .hero-timer, .careers-drift, .careers-wave, .beam::before, .office-grid, .office-ping, .office-pin, .office-ring, .office-float, .csr-chip, .csr-badge, .csr-bob, .csr-ripple, .csr-sheen, .csr-twinkle, .csr-spin, .csr-blob, .csr-beat, .csr-beat-ring, .csr-orbit, .csr-spark, .csr-hand-give, .csr-hand-take, .csr-hand-glow, .team-orbit, .team-orbit-rev, .team-bob, .team-flow, .pin-pulse, .bubble-rise { animation: none; }
   .nav-drop ul::before, .nav-drop-item, .nav-arrow, .fin-rise, .fin-pop, .fin-num, .fin-card-in, .fin-rule, .fin-nudge, .fin-watermark { animation: none !important; }
   .banner-fade > * { animation: none; opacity: 0; }

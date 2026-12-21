@@ -6,6 +6,7 @@ import large from '@/assets/ecopack/products/large-bottles.jpg';
 import { InViewGroup } from '@/components/ecopack/InViewGroup';
 import { Icon } from '@/components/Icon';
 import { CountUp } from '@/components/inner/CountUp';
+import { ScrollProgress, Tilt } from '@/components/inner/Motion';
 import { InnerPage } from '@/components/inner/InnerPage';
 import { SilentVideo } from '@/components/inner/SilentVideo';
 import { ButtonLink } from '@/components/ui/Button';
@@ -100,9 +101,10 @@ function FamilyLineup({ lang }: { lang: Lang }) {
   const water = '#7cc7ee';
   return (
     <InViewGroup className="lp">
-      <figure className="lp-up relative overflow-hidden rounded-3xl bg-navy-900 p-6 md:p-8">
-        <div aria-hidden="true" className="csr-blob absolute -start-20 -top-24 size-72 rounded-full bg-brand-500/25 blur-3xl" />
-        <div aria-hidden="true" className="csr-blob csr-blob-2 absolute -bottom-24 -end-10 size-64 rounded-full bg-lime-400/15 blur-3xl" />
+      <figure className="lp-up relative isolate overflow-hidden rounded-3xl bg-gradient-to-br from-brand-500 via-brand-600 to-brand-800 p-6 md:p-8">
+        <Bubbles count={10} tone="bg-white/20" />
+        <div aria-hidden="true" className="csr-blob absolute -start-20 -top-24 -z-10 size-72 rounded-full bg-lime-300/25 blur-3xl" />
+        <div aria-hidden="true" className="csr-blob csr-blob-2 absolute -bottom-24 -end-10 -z-10 size-64 rounded-full bg-brand-300/30 blur-3xl" />
         <svg
           viewBox="0 0 400 262"
           className="relative mx-auto block h-auto w-full max-w-lg overflow-visible"
@@ -119,7 +121,7 @@ function FamilyLineup({ lang }: { lang: Lang }) {
           <Bottle id="lp-b6" kind="oil" x={128} base={base} scale={1.59} fill={oil} label="6 L" sub={t(lang, 'EDIBLE OIL', 'خوردنی تیل')} delay={0.35} />
           <Bottle id="lp-b12" kind="water" x={254} base={base} scale={2.0} fill={water} label="12 L" sub={t(lang, 'DRINKING WATER', 'پینے کا پانی')} delay={0.55} />
         </svg>
-        <figcaption className="lp-up relative mt-4 text-center text-sm text-white/70" style={d(1.6)}>
+        <figcaption className="lp-up relative mt-4 text-center text-sm text-white/85" style={d(1.6)}>
           {t(
             lang,
             'Our large-pack family: every bottle leaves Hattar with its own EcoPack cap and handle.',
@@ -133,10 +135,49 @@ function FamilyLineup({ lang }: { lang: Lang }) {
 
 /* ---------- Building blocks ---------- */
 
+/** Soft bubbles rising through a panel, like in a freshly filled bottle. */
+function Bubbles({ count = 12, tone = 'bg-white/25' }: { count?: number; tone?: string }) {
+  return (
+    <span aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+      {Array.from({ length: count }, (_, i) => {
+        const size = 6 + ((i * 7) % 5) * 4;
+        return (
+          <span
+            key={i}
+            className={`lp-float absolute bottom-0 rounded-full ${tone}`}
+            style={{ left: `${(i * 37) % 100}%`, width: size, height: size, '--d': `${(i * 0.9) % 7}s`, '--t': `${7 + (i % 4) * 1.5}s` } as React.CSSProperties}
+          />
+        );
+      })}
+    </span>
+  );
+}
+
+/** A sentence that appears word by word. */
+function Words({ text, start = 0, step = 0.025 }: { text: string; start?: number; step?: number }) {
+  const words = text.split(' ');
+  return (
+    <>
+      {words.map((w, i) => (
+        <span key={i} className="lp-word inline-block" style={d(start + i * step)}>
+          {w}
+          {i < words.length - 1 ? '\u00a0' : ''}
+        </span>
+      ))}
+    </>
+  );
+}
+
 function SectionTitle({ id, kicker, children }: { id: string; kicker: string; children: React.ReactNode }) {
   return (
     <InViewGroup className="lp">
-      <p className="lp-up font-display text-xs font-bold uppercase tracking-[0.18em] text-brand-600">{kicker}</p>
+      <p className="lp-up flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.18em] text-brand-600">
+        <span aria-hidden="true" className="relative grid size-2.5 place-items-center">
+          <span className="csr-ripple absolute inset-0 rounded-full bg-lime-400" />
+          <span className="relative size-2 rounded-full bg-brand-500" />
+        </span>
+        {kicker}
+      </p>
       <h2 id={id} className="lp-up mt-2 text-xl font-bold md:text-2xl" style={d(0.1)}>
         {children}
       </h2>
@@ -190,33 +231,35 @@ function Spotlight({
 }) {
   return (
     <InViewGroup className="lp flex">
-      <article
-        aria-labelledby={id}
-        className={`${from === 'start' ? 'lp-slide-s' : 'lp-slide-e'} flex w-full flex-col rounded-3xl bg-surface p-6 ring-1 ring-line transition hover:shadow-xl hover:shadow-brand-900/10`}
-      >
-        <div className="flex items-center justify-between gap-4">
-          <span className={`lp-pop grid size-11 place-items-center rounded-2xl ${tone === 'oil' ? 'bg-amber-100 text-amber-700' : 'bg-sky-100 text-sky-700'}`} style={d(0.3)}>
-            <Icon name={icon} className="csr-bob size-5" />
-          </span>
-          <ul className="flex gap-2" aria-label={t(lang, 'Sizes', 'سائز')}>
-            {data.sizes.map((s, i) => (
-              <li key={s} className="lp-pop rounded-full bg-navy-900 px-3 py-1 font-display text-sm font-bold text-lime-300" style={d(0.45 + i * 0.12)} dir="ltr">
-                {s}
-              </li>
+      <Tilt className="flex w-full rounded-3xl">
+        <article
+          aria-labelledby={id}
+          className={`${from === 'start' ? 'lp-slide-s' : 'lp-slide-e'} flex w-full flex-col rounded-3xl bg-surface p-6 ring-1 ring-line transition hover:shadow-xl hover:shadow-brand-900/10`}
+        >
+          <div className="flex items-center justify-between gap-4">
+            <span className={`lp-pop grid size-11 place-items-center rounded-2xl ${tone === 'oil' ? 'bg-amber-100 text-amber-700' : 'bg-sky-100 text-sky-700'}`} style={d(0.3)}>
+              <Icon name={icon} className="csr-bob size-5" />
+            </span>
+            <ul className="flex gap-2" aria-label={t(lang, 'Sizes', 'سائز')}>
+              {data.sizes.map((s, i) => (
+                <li key={s} className="lp-pop rounded-full bg-brand-600 px-3 py-1 font-display text-sm font-bold text-white shadow-sm shadow-brand-900/20" style={d(0.45 + i * 0.12)} dir="ltr">
+                  {s}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <h3 id={id} className="mt-5 text-lg font-bold md:text-xl">
+            {data.title[lang]}
+          </h3>
+          <p className="mt-2 text-[0.95rem] leading-relaxed">{data.body[lang]}</p>
+          <p className="mt-5 text-xs font-bold uppercase tracking-wider text-muted">{t(lang, 'Made for', 'جن کے لیے تیار')}</p>
+          <ul className="mt-3 grid gap-2.5">
+            {data.brands.map((b, i) => (
+              <BrandChip key={b.name.en} brand={b} lang={lang} delay={0.5 + i * 0.15} />
             ))}
           </ul>
-        </div>
-        <h3 id={id} className="mt-5 text-lg font-bold md:text-xl">
-          {data.title[lang]}
-        </h3>
-        <p className="mt-2 text-[0.95rem] leading-relaxed">{data.body[lang]}</p>
-        <p className="mt-5 text-xs font-bold uppercase tracking-wider text-muted">{t(lang, 'Made for', 'جن کے لیے تیار')}</p>
-        <ul className="mt-3 grid gap-2.5">
-          {data.brands.map((b, i) => (
-            <BrandChip key={b.name.en} brand={b} lang={lang} delay={0.5 + i * 0.15} />
-          ))}
-        </ul>
-      </article>
+        </article>
+      </Tilt>
     </InViewGroup>
   );
 }
@@ -232,34 +275,36 @@ function Gallery({ lang }: { lang: Lang }) {
         <ul className="mt-7 grid gap-5 sm:grid-cols-[4fr_3fr]">
           {LP_MEDIA.map((m, i) => {
             // A portrait clip sits beside two landscape ones. Its height is capped to about three quarters of
-            // the window, so the whole picture is always on screen; any spare room around it is black.
+            // the window, so the whole picture is always on screen.
             const frame = m.portrait ? 'aspect-[3/4] w-full max-w-[calc(76svh*0.75)]' : 'aspect-[4/3] w-full';
             return (
-              <li key={i} className={`lp-zoom flex overflow-hidden rounded-3xl bg-navy-900 ring-1 ring-line ${m.portrait ? 'sm:row-span-2' : ''}`} style={d(i * 0.15)}>
-                <figure className="flex w-full flex-col">
-                  <div className="grid flex-1 place-items-center bg-gradient-to-b from-navy-800 to-navy-900 p-3 pb-0 [&>*]:overflow-hidden [&>*]:rounded-2xl [&>*]:ring-1 [&>*]:ring-white/10">
-                    {m.kind === 'video' ? (
-                      <SilentVideo
-                        src={m.src}
-                        poster={m.poster}
-                        className={frame}
-                        labels={{
-                          play: t(lang, 'Play video', 'ویڈیو چلائیں'),
-                          pause: t(lang, 'Pause video', 'ویڈیو روکیں'),
-                          full: t(lang, 'Watch full screen', 'پوری اسکرین پر دیکھیں'),
-                        }}
-                      />
-                    ) : (
-                      <Image src={m.src} alt={m.alt[lang]} sizes="(min-width: 1024px) 26rem, (min-width: 640px) 45vw, 90vw" className={`${frame} object-cover`} />
-                    )}
-                  </div>
-                  {m.caption ? (
-                    <figcaption className="flex items-start gap-2.5 px-5 py-4 text-sm leading-relaxed text-white/85">
-                      <Icon name={m.kind === 'video' ? 'play' : 'zoom'} className="mt-0.5 size-4 shrink-0 text-lime-300" />
-                      {m.caption[lang]}
-                    </figcaption>
-                  ) : null}
-                </figure>
+              <li key={i} className={`lp-zoom flex ${m.portrait ? 'sm:row-span-2' : ''}`} style={d(i * 0.15)}>
+                <Tilt max={4} className="flex w-full overflow-hidden rounded-3xl bg-white shadow-[0_18px_40px_-28px_rgb(6_61_31/0.45)] ring-1 ring-line">
+                  <figure className="flex w-full flex-col">
+                    <div className="grid flex-1 place-items-center bg-gradient-to-br from-brand-50 via-white to-lime-50 p-3 pb-0 [&>*]:overflow-hidden [&>*]:rounded-2xl [&>*]:shadow-lg [&>*]:shadow-brand-900/15 [&>*]:ring-1 [&>*]:ring-brand-100">
+                      {m.kind === 'video' ? (
+                        <SilentVideo
+                          src={m.src}
+                          poster={m.poster}
+                          className={frame}
+                          labels={{
+                            play: t(lang, 'Play video', 'ویڈیو چلائیں'),
+                            pause: t(lang, 'Pause video', 'ویڈیو روکیں'),
+                            full: t(lang, 'Watch full screen', 'پوری اسکرین پر دیکھیں'),
+                          }}
+                        />
+                      ) : (
+                        <Image src={m.src} alt={m.alt[lang]} sizes="(min-width: 1024px) 26rem, (min-width: 640px) 45vw, 90vw" className={`${frame} object-cover`} />
+                      )}
+                    </div>
+                    {m.caption ? (
+                      <figcaption className="flex items-start gap-2.5 px-5 py-4 text-sm leading-relaxed text-body">
+                        <Icon name={m.kind === 'video' ? 'play' : 'zoom'} className="mt-0.5 size-4 shrink-0 text-brand-600" />
+                        {m.caption[lang]}
+                      </figcaption>
+                    ) : null}
+                  </figure>
+                </Tilt>
               </li>
             );
           })}
@@ -287,9 +332,16 @@ export function LargePackView({ lang }: { lang: Lang }) {
       sidebar="products"
       schemaType="AboutPage"
     >
+      <ScrollProgress />
+
       {/* Opening */}
       <InViewGroup className="lp">
-        <p className="lp-up text-[1.05rem] leading-relaxed text-ink md:text-lg md:leading-relaxed">{LP_INTRO[lang]}</p>
+        <p className="text-[1.05rem] leading-relaxed text-ink md:text-lg md:leading-relaxed">
+          <span className="sr-only">{LP_INTRO[lang]}</span>
+          <span aria-hidden="true">
+            <Words text={LP_INTRO[lang]} />
+          </span>
+        </p>
       </InViewGroup>
 
       {/* The milestone */}
@@ -298,12 +350,13 @@ export function LargePackView({ lang }: { lang: Lang }) {
           <Image src={large} alt="" fill sizes="(min-width: 1024px) 50rem, 100vw" className="ken-burns -z-10 object-cover opacity-20 mix-blend-luminosity" />
           <div aria-hidden="true" className="csr-blob absolute -end-24 -top-24 -z-10 size-72 rounded-full bg-lime-300/25 blur-3xl" />
           <span aria-hidden="true" className="csr-sheen pointer-events-none absolute inset-y-0 -start-1/4 -z-10 w-1/5 bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+          <Bubbles count={14} />
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="lp-up text-xs font-bold uppercase tracking-[0.2em] text-lime-200" style={d(0.2)}>
                 {t(lang, 'Commercial production since', 'تجارتی پیداوار کا آغاز')}
               </p>
-              <h2 id="lp-milestone" className="lp-pop mt-2 origin-[left_center] font-display text-3xl font-bold text-white rtl:origin-[right_center] md:text-5xl" style={d(0.35)}>
+              <h2 id="lp-milestone" className="lp-pop lp-shimmer mt-2 origin-[left_center] font-display text-3xl font-bold text-white rtl:origin-[right_center] md:text-5xl" style={d(0.35)}>
                 {LP_START[lang]}
               </h2>
             </div>
@@ -336,13 +389,14 @@ export function LargePackView({ lang }: { lang: Lang }) {
             <span aria-hidden="true" className="lp-line absolute inset-y-2 start-[0.9rem] w-0.5 rounded-full bg-gradient-to-b from-brand-500 via-lime-400 to-brand-200" />
             <ol className="relative space-y-7 ps-10">
               {LP_TIMELINE.map((s, i) => (
-                <li key={s.title.en} className="lp-slide-e relative" style={d(0.25 + i * 0.3)}>
+                <li key={s.title.en} className="lp-slide-e group relative rounded-2xl p-3 transition hover:bg-brand-50/70" style={d(0.25 + i * 0.3)}>
                   <span
                     aria-hidden="true"
-                    className="lp-pop absolute -start-10 top-0.5 grid size-8 place-items-center rounded-full bg-navy-900 font-display text-sm font-bold text-lime-300 ring-4 ring-white"
+                    className="lp-pop absolute -start-10 top-3.5 grid size-8 place-items-center rounded-full bg-brand-600 font-display text-sm font-bold text-white ring-4 ring-white"
                     style={d(0.2 + i * 0.3)}
                   >
-                    {i + 1}
+                    <span className="csr-ripple absolute inset-0 rounded-full bg-lime-400/60" style={{ animationDelay: `${i * 0.8}s` }} />
+                    <span className="relative">{i + 1}</span>
                   </span>
                   <p className="text-xs font-bold uppercase tracking-wider text-brand-600">{s.tag[lang]}</p>
                   <h3 className="mt-1 text-lg font-bold">{s.title[lang]}</h3>
@@ -383,19 +437,17 @@ export function LargePackView({ lang }: { lang: Lang }) {
           </p>
           <ul className="mt-7 grid gap-4 sm:grid-cols-3">
             {LP_PARTS.map((p, i) => (
-              <li
-                key={p.title.en}
-                style={d(0.15 + i * 0.15)}
-                className="lp-up group rounded-3xl bg-white p-5 ring-1 ring-line transition hover:-translate-y-1.5 hover:shadow-xl hover:shadow-brand-900/10 hover:ring-brand-300"
-              >
-                <span
-                  className="lp-pop grid size-11 place-items-center rounded-2xl bg-lime-300/60 text-navy-900 transition group-hover:rotate-6 group-hover:scale-110 group-hover:bg-lime-400"
-                  style={d(0.35 + i * 0.15)}
-                >
-                  <Icon name={p.icon} className="size-5" />
-                </span>
-                <h3 className="mt-4 text-base font-bold">{p.title[lang]}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed">{p.body[lang]}</p>
+              <li key={p.title.en} style={d(0.15 + i * 0.15)} className="lp-up flex">
+                <Tilt className="group flex w-full flex-col rounded-3xl bg-white p-5 ring-1 ring-line transition-shadow hover:shadow-xl hover:shadow-brand-900/10 hover:ring-brand-300">
+                  <span
+                    className="lp-pop grid size-11 place-items-center rounded-2xl bg-lime-300/60 text-navy-900 transition group-hover:rotate-6 group-hover:scale-110 group-hover:bg-lime-400"
+                    style={d(0.35 + i * 0.15)}
+                  >
+                    <Icon name={p.icon} className="size-5" />
+                  </span>
+                  <h3 className="mt-4 text-base font-bold">{p.title[lang]}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed">{p.body[lang]}</p>
+                </Tilt>
               </li>
             ))}
           </ul>
@@ -406,24 +458,25 @@ export function LargePackView({ lang }: { lang: Lang }) {
 
       {/* Closing */}
       <InViewGroup className="lp mt-14">
-        <aside className="lp-zoom relative isolate overflow-hidden rounded-3xl bg-navy-900 p-7 text-white md:p-10">
-          <div aria-hidden="true" className="csr-blob absolute -end-16 -top-16 -z-10 size-64 rounded-full bg-brand-500/35 blur-3xl" />
-          <div aria-hidden="true" className="csr-blob csr-blob-2 absolute -bottom-20 -start-10 -z-10 size-56 rounded-full bg-lime-400/15 blur-3xl" />
+        <aside className="lp-zoom relative isolate overflow-hidden rounded-3xl bg-gradient-to-br from-lime-100 via-brand-50 to-white p-7 ring-1 ring-brand-100 md:p-10">
+          <Bubbles count={12} tone="bg-brand-400/20" />
+          <div aria-hidden="true" className="csr-blob absolute -end-16 -top-16 -z-10 size-64 rounded-full bg-lime-300/50 blur-3xl" />
+          <div aria-hidden="true" className="csr-blob csr-blob-2 absolute -bottom-20 -start-10 -z-10 size-56 rounded-full bg-brand-200/50 blur-3xl" />
           <span className="lp-pop inline-block" style={d(0.3)}>
-            <Icon name="quote" className="size-9 text-lime-300" />
+            <Icon name="quote" className="size-9 text-brand-500" />
           </span>
-          <h2 className="lp-up mt-3 max-w-2xl text-xl font-bold text-white md:text-3xl" style={d(0.45)}>
+          <h2 className="lp-up mt-3 max-w-2xl text-xl font-bold text-ink md:text-3xl" style={d(0.45)}>
             {LP_CLOSING.title[lang]}
           </h2>
-          <p className="lp-up mt-3 max-w-2xl leading-relaxed text-white/80" style={d(0.6)}>
+          <p className="lp-up mt-3 max-w-2xl leading-relaxed text-body" style={d(0.6)}>
             {LP_CLOSING.body[lang]}
           </p>
           <div className="lp-up mt-7 flex flex-wrap gap-3" style={d(0.8)}>
-            <ButtonLink href={localize(ROUTES.inquirySection, lang)} variant="accent">
+            <ButtonLink href={localize(ROUTES.inquirySection, lang)} variant="primary">
               {t(lang, 'Ask about large bottles', 'بڑی بوتلوں کے بارے میں پوچھیں')}
               <Icon name="arrow-right" className="size-5 rtl:rotate-180" />
             </ButtonLink>
-            <ButtonLink href={localize(ROUTES.petBottles, lang)} variant="outline-light">
+            <ButtonLink href={localize(ROUTES.petBottles, lang)} variant="outline">
               {t(lang, 'All PET bottles', 'تمام پیٹ بوتلیں')}
             </ButtonLink>
           </div>

@@ -19,9 +19,9 @@ export default async function LeavesPage() {
     <>
       <PageHeader title="Leave applications" intro="Casual, annual and medical leave requests from all departments. Approving and rejecting will be switched on with the real HR data." />
 
-      <ul className="mb-6 grid gap-4 sm:grid-cols-3">
+      <ul className="ad-stagger mb-6 grid gap-4 sm:grid-cols-3">
         {(['casual', 'annual', 'medical'] as LeaveType[]).map((t) => (
-          <li key={t} className="rounded-3xl bg-white p-5 ring-1 ring-line">
+          <li key={t} className="rounded-3xl bg-white p-5 ring-1 ring-line transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-900/10">
             <LeaveTypeTag type={t} />
             <p className="mt-3 font-display text-3xl font-bold text-ink">{daysBy(t)}</p>
             <p className="text-sm text-muted">{LEAVE_LABEL[t]} leave days approved</p>
@@ -43,9 +43,9 @@ export default async function LeavesPage() {
               <th>Action</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-line">
+          <tbody className="ad-stagger divide-y divide-line">
             {all.map(({ e, a }) => (
-              <tr key={a.id} className="[&>td]:px-5 [&>td]:py-3">
+              <tr key={a.id} className="transition hover:bg-brand-50/60 [&>td]:px-5 [&>td]:py-3">
                 <td>
                   <div className="flex items-center gap-3">
                     <Avatar name={e.name} />
