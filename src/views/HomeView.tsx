@@ -12,7 +12,7 @@ import careersBg from '@/assets/ecopack/theme/careers-bg.png';
 // Stock photo (Unsplash licence: free for commercial use, no credit needed).
 import inquiriesBg from '@/assets/ecopack/theme/inquiries-bg.jpg';
 import productsBottles from '@/assets/ecopack/theme/products-bottles.jpg';
-import productsPreforms from '@/assets/ecopack/theme/products-preforms.jpg';
+import productsPreforms from '@/assets/ecopack/slides/preforms_homepage.jpg';
 import { Bubbles } from '@/components/ui/Bubbles';
 import { ClientLogos } from '@/components/ecopack/ClientLogos';
 import { CountUp } from '@/components/ecopack/CountUp';
