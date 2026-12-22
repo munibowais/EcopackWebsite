@@ -473,7 +473,7 @@ export function HomeView({ lang }: { lang: Lang }) {
               {FORMS_COPY.inquiryTitle[lang]}
             </h2>
             <p className="mt-3 text-lg text-white/90">{FORMS_COPY.inquiryIntro[lang]}</p>
-            {/* Two South Asian businessmen at a meeting table (customers and vendors), framed so both stay in view at every width. */}
+            {/* A South Asian businessman shaking hands with a client over a signed contract (customers and vendors), framed so it stays in view at every width. */}
             <div aria-hidden="true" className="relative mt-8 md:mt-10">
               <div className="absolute -inset-3 rotate-2 rounded-[2.25rem] border-2 border-lime-300/40" />
               <div className="relative aspect-[3/2] overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-40px_rgb(0_0_0/0.6)] ring-1 ring-white/20">
