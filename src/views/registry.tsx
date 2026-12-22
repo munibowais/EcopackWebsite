@@ -15,6 +15,7 @@ import { HomeView } from './HomeView';
 import { LargePackView } from './largePack';
 import { CreditRatingView, FinancialReportsView, InvestorView } from './investors';
 import { PetBottlesView, PetPreformsView } from './products';
+import { SearchView } from './search';
 import { SitemapView } from './sitemap';
 import { TeamMemberView, teamMeta } from './team';
 
@@ -34,13 +35,15 @@ export const PAGES = {
   quality: { path: ROUTES.qualityAssurance, meta: META.quality, View: QualityView },
   memberships: { path: ROUTES.memberships, meta: META.memberships, View: MembershipsView },
   sitemap: { path: ROUTES.sitemapPage, meta: META.sitemap, View: SitemapView },
+  search: { path: ROUTES.search, meta: META.search, View: SearchView },
 } satisfies Record<string, PageDef>;
 
 export type PageKey = keyof typeof PAGES;
 
 export function pageMeta(key: PageKey, lang: Lang): Metadata {
   const p = PAGES[key];
-  return pageMetadata({ lang, title: p.meta.title, description: p.meta.description, path: p.path });
+  // Search results aren't content of their own: keep them out of search engines (links are still followed).
+  return pageMetadata({ lang, title: p.meta.title, description: p.meta.description, path: p.path, noindex: key === 'search' });
 }
 
 export function renderPage(key: PageKey, lang: Lang) {

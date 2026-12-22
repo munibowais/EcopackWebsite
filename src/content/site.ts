@@ -207,6 +207,7 @@ export const BUILT_ROUTES = new Set<string>([
   ROUTES.creditRating,
   ROUTES.memberships,
   ROUTES.sitemapPage,
+  ROUTES.search,
   ...TEAM_SLUGS.map(teamPath),
 ]);
 

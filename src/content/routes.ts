@@ -42,6 +42,7 @@ export const ROUTES = {
   memberships: '/corporate/memberships',
 
   sitemapPage: '/site-map',
+  search: '/search',
 } as const;
 
 export const teamPath = (slug: string) => `${ROUTES.team}/${slug}`;

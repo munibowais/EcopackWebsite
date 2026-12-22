@@ -167,7 +167,7 @@ export const NOTICES: { title: L; docs: Doc[] }[] = [
 export const ANNOUNCEMENTS: { year: string; items: { date: string; title: L; href?: string }[] }[] = [
   { year: '2027', items: [
     { date: '28-10-2026', title: { en: "Resolutions Passed at the 35th AGM of the Company", ur: "کمپنی کے 35ویں سالانہ اجلاسِ عام میں منظور کی گئی قراردادیں" }, href: "https://ecopack.com.pk/wp-content/uploads/2026/10/PUCARS_Extract_of_resolutions_35th_AGM_of_EcoPack_Ltd.pdf" },
-    { date: '26-10-2026', title: { en: "Material Information - Co-Opting of Director", ur: "اہم معلومات — ڈائریکٹر کی شمولیت (کو آپٹنگ)" } },
+    { date: '26-10-2026', title: { en: "Material Information - Co-Opting of Director", ur: "اہم معلومات — ڈائریکٹر کی شمولیت (کو آپٹنگ)" }, href: 'https://ecopack.com.pk/wp-content/uploads/2026/10/PUCARS_Price_Sensitive_Information_Co-option_of_Director.pdf' },
     { date: '14-10-2026', title: { en: "Pre-Publication Notice for E-Voting and Postal Ballot for Agenda 6 of the 35th AGM", ur: "35ویں سالانہ اجلاسِ عام کے ایجنڈا 6 کے لیے ای ووٹنگ اور پوسٹل بیلٹ کا پیشگی نوٹس" }, href: "https://ecopack.com.pk/wp-content/uploads/2026/10/EcoPack-PUCARS-Pre-Publication-Letter-Notice-and-Ballot.pdf" },
     { date: '14-09-2026', title: { en: "Material Information - Resignation of Director", ur: "اہم معلومات — ڈائریکٹر کا استعفیٰ" }, href: "https://ecopack.com.pk/wp-content/uploads/2026/09/14-09-2026%20-%20Material%20Information%20-%20Resignation%20of%20Director.pdf" },
   ] },

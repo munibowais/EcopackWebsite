@@ -1,6 +1,7 @@
 import { Icon } from '@/components/Icon';
 import { NavLink } from '@/components/ui/NavLink';
 import { UI, type Lang } from '@/content/i18n';
+import { ROUTES } from '@/content/routes';
 import { NAVIGATION, SITE, SITE_UR, UTILITY_NAV } from '@/content/site';
 import { DesktopNav } from './DesktopNav';
 import { HeaderShell } from './HeaderShell';
@@ -16,7 +17,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
       {/* Top bar */}
       <div className="bg-brand-500 text-sm text-white/90">
         <div className="container-page flex h-11 max-w-[90rem] items-center justify-between gap-4">
-          <p className="hidden items-center gap-2 md:flex">
+          <p className="hidden items-center gap-2 whitespace-nowrap md:flex lg:max-[1099px]:hidden">
             <span className="relative flex size-2" aria-hidden="true">
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-lime-400 opacity-60 motion-reduce:hidden" />
               <span className="relative inline-flex size-2 rounded-full bg-lime-400" />
@@ -34,6 +35,10 @@ export function SiteHeader({ lang }: { lang: Lang }) {
                 </li>
               ))}
             </ul>
+            <NavLink href={ROUTES.search} lang={lang} className="inline-flex items-center gap-1.5 transition-colors hover:text-lime-300">
+              <Icon name="search" className="size-4 text-lime-400" />
+              <span className="sr-only sm:not-sr-only">{lang === 'ur' ? 'تلاش' : 'Search'}</span>
+            </NavLink>
             <a href={`tel:${SITE.contact.phoneHref}`} className="inline-flex items-center gap-1.5 font-semibold text-white transition-colors hover:text-lime-300" dir="ltr">
               <Icon name="phone" className="size-4 text-lime-400" /> {SITE.contact.phone}
             </a>

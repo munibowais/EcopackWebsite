@@ -7,7 +7,7 @@ import { Icon } from '@/components/Icon';
 import { NavLink } from '@/components/ui/NavLink';
 import { CONTACT_PERSON, CONTENT_DATES, REGISTERED_OFFICE } from '@/content/ecopack';
 import { UI, type Lang } from '@/content/i18n';
-import { DOCS, ROUTES } from '@/content/routes';
+import { DOCS, EXTERNAL, ROUTES } from '@/content/routes';
 import { FOOTER_NAV, NAV_LABELS, SITE, SITE_UR } from '@/content/site';
 import { Logo } from './Logo';
 
@@ -16,7 +16,7 @@ const badgeCard =
 
 const linkClass = 'text-white/70 transition-colors hover:text-lime-300';
 
-const UPDATED = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(CONTENT_DATES.modified));
+const UPDATED = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(CONTENT_DATES.modified));
 
 export function SiteFooter({ lang }: { lang: Lang }) {
   const plant = REGISTERED_OFFICE;
@@ -33,14 +33,14 @@ export function SiteFooter({ lang }: { lang: Lang }) {
               </div>
             </li>
             <li className="badge-item" style={{ '--d': '.12s', '--bd': '-1.6s' } as React.CSSProperties}>
-              <div className={badgeCard}>
+              <a href={EXTERNAL.jamaPunji} target="_blank" rel="noopener noreferrer" className={badgeCard}>
                 <span aria-hidden="true" className="csr-sheen pointer-events-none absolute inset-y-0 -start-1/3 w-1/4 bg-gradient-to-r from-transparent via-white/90 to-transparent mix-blend-soft-light" style={{ animationDelay: '2.2s' }} />
-                <Image src={jamaPunji} alt="Jama Punji — investor education by SECP" sizes="200px" quality={90} className="h-20 w-auto object-contain transition duration-500 group-hover:scale-105" />
-              </div>
+                <Image src={jamaPunji} alt="Jama Punji — investor education by SECP (opens in a new tab)" sizes="200px" quality={90} className="h-20 w-auto object-contain transition duration-500 group-hover:scale-105" />
+              </a>
             </li>
             <li className="badge-item sm:col-span-2 lg:col-span-1" style={{ '--d': '.24s', '--bd': '-3.2s' } as React.CSSProperties}>
-              {/* The SECP service-desk banner, rebuilt with real text so it stays sharp (shown only, no link). */}
-              <div className={`${badgeCard} justify-start gap-5 px-5 py-4`} dir="ltr">
+              {/* The SECP service-desk banner, rebuilt with real text so it stays sharp; links to SECP's complaint portal (SDMS) as on the original. */}
+              <a href={EXTERNAL.secpComplaints} target="_blank" rel="noopener noreferrer" className={`${badgeCard} justify-start gap-5 px-5 py-4`} dir="ltr">
                 <span aria-hidden="true" className="csr-sheen pointer-events-none absolute inset-y-0 -start-1/3 w-1/4 bg-gradient-to-r from-transparent via-white/90 to-transparent mix-blend-soft-light" style={{ animationDelay: '3.9s' }} />
                 <Image src={secpEmblem} alt="SECP" sizes="72px" className="h-[4.5rem] w-auto shrink-0 transition duration-500 group-hover:scale-105" />
                 <span className="min-w-0 flex-1 text-start">
@@ -52,17 +52,22 @@ export function SiteFooter({ lang }: { lang: Lang }) {
                     </span>
                     <span className="flex items-start gap-1.5 sm:border-e sm:border-dashed sm:border-line sm:pe-3">
                       <Icon name="globe" className="mt-0.5 size-4 shrink-0 text-[#1f6fb5]" />
-                      <span className="min-w-0"><span className="block text-sm font-bold">Complaints</span>http://sdms.gov.pk<span className="block">complaints@secp.gov.pk</span></span>
+                      <span className="min-w-0"><span className="block text-sm font-bold">Complaints</span>sdms.secp.gov.pk<span className="block">complaints@secp.gov.pk</span></span>
                     </span>
                     <span className="flex items-start gap-1.5">
                       <Icon name="mail" className="mt-0.5 size-4 shrink-0 text-[#1f6fb5]" />
-                      <span className="min-w-0"><span className="block text-sm font-bold">Queries</span><span>queries@secp.gov.pk</span></span>
+                      <span className="min-w-0"><span className="block text-sm font-bold">Queries</span><span>queries@secp.gov.pk</span><span className="sr-only"> (SECP website, opens in a new tab)</span></span>
                     </span>
                   </span>
                 </span>
-              </div>
+              </a>
             </li>
           </ul>
+          <p className="mt-5 text-center text-xs text-muted">
+            {lang === 'ur'
+              ? 'جما پونجی اور ایس ای سی پی کے لنکس بیرونی ویب سائٹس پر کھلتے ہیں۔ ان ویب سائٹس کے مواد کی ذمہ داری ایکوپیک لمیٹڈ پر نہیں ہے۔'
+              : 'The JamaPunji and SECP links open external websites run by the Securities and Exchange Commission of Pakistan; EcoPack Limited is not responsible for their content.'}
+          </p>
         </InViewGroup>
       </div>
 
@@ -133,6 +138,11 @@ export function SiteFooter({ lang }: { lang: Lang }) {
             <li>
               <NavLink href={ROUTES.sitemapPage} lang={lang} className={linkClass}>
                 {UI.sitemap[lang]}
+              </NavLink>
+            </li>
+            <li>
+              <NavLink href={ROUTES.search} lang={lang} className={linkClass}>
+                {lang === 'ur' ? 'تلاش' : 'Search'}
               </NavLink>
             </li>
           </ul>

@@ -42,7 +42,8 @@ import zamir from '@/assets/ecopack/team/zamir-ul-hasan.png';
 import type { L } from './i18n';
 import { ROUTES, type TeamSlug } from './routes';
 
-export const CONTENT_DATES = { published: '2017-05-21', modified: '2026-12-09' };
+// `modified` is the build (deploy) date, stamped in next.config.mjs; the fallback covers tests and tools that run outside Next.
+export const CONTENT_DATES = { published: '2017-05-21', modified: process.env.SITE_LAST_UPDATED || '2026-12-22' };
 
 /* ---------- Hero slider ---------- */
 

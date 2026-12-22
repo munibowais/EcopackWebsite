@@ -1,7 +1,13 @@
 import { securityHeaders } from './src/lib/security/headers.mjs';
 
+// "Last updated" date shown in the footer, sitemap and structured data (SECP asks listed companies to show the last date of website update).
+// Stamped with the build date in Pakistan time, so every deploy updates it; set SITE_LAST_UPDATED (YYYY-MM-DD) to pin a date instead.
+const SITE_LAST_UPDATED = process.env.SITE_LAST_UPDATED?.trim() || new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Karachi' }).format(new Date());
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  env: { SITE_LAST_UPDATED },
+
   // Don't advertise the framework (X-Powered-By).
   poweredByHeader: false,
   reactStrictMode: true,
@@ -32,6 +38,11 @@ const nextConfig = {
       ['/director-profile', '/corporate/directors'],
       ['/about_us/director-profiles', '/corporate/directors'],
       ['/about_us/investor-relations', '/investors'],
+      ['/about_us/investor-relation', '/investors'],
+      ['/about_us/governencecopr-gover', '/corporate/governance'],
+      ['/about_us/governencecomp-info', '/corporate/governance'],
+      ['/governancecomp-info', '/corporate/governance'],
+      ['/credit-rating', '/investors/credit-rating'],
       ['/financial_reports', '/investors/financial-reports'],
       ['/products/pet_bottles', '/products/pet-bottles'],
       ['/products/preforms', '/products/pet-preforms'],

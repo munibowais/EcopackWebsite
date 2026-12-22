@@ -294,6 +294,10 @@ export const META = {
       ur: 'ایوان ہائے تجارت اور پاکستان پلاسٹک مینوفیکچررز ایسوسی ایشن میں ایکوپیک لمیٹڈ کی رکنیت۔',
     },
   },
+  search: {
+    title: { en: 'Search', ur: 'تلاش' },
+    description: { en: 'Search the EcoPack Limited website: pages, management team and investor documents.', ur: 'ایکوپیک لمیٹڈ کی ویب سائٹ میں صفحات، ٹیم اور سرمایہ کاروں کی دستاویزات تلاش کریں۔' },
+  },
   sitemap: {
     title: { en: 'Sitemap', ur: 'سائٹ میپ' },
     description: { en: 'All pages of the EcoPack Limited website.', ur: 'ایکوپیک لمیٹڈ کی ویب سائٹ کے تمام صفحات۔' },
